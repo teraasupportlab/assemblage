@@ -164,9 +164,7 @@
       card.addEventListener('focusout', event => { if (!card.contains(event.relatedTarget) && !card.matches(':hover')) hideSpecs(); });
       $('examples').append(card);
     });
-    $('examples').hidden = !state.expanded;
-    $('closed-hint').hidden = state.expanded;
-    $('toggle-examples').setAttribute('aria-expanded', String(state.expanded));
+    setExamplesExpanded(state.expanded);
   }
   function setCategory(delta) {
     if (document.querySelector('dialog[open]')) return;
@@ -175,12 +173,25 @@
     renderExamples();
     status(`${categories[state.category].name} · ${state.category + 1} van ${categories.length}`);
   }
+  function setExamplesExpanded(expanded) {
+    state.expanded = expanded;
+    if (!expanded && $('examples').contains(document.activeElement)) {
+      $('toggle-examples').focus({ preventScroll: true });
+    }
+    $('examples-window').classList.toggle('is-collapsed', !expanded);
+    $('examples').inert = !expanded;
+    $('examples').setAttribute('aria-hidden', String(!expanded));
+    $('toggle-examples').setAttribute('aria-expanded', String(expanded));
+    $('toggle-examples').setAttribute('aria-label', expanded ? 'Voorbeelden sluiten' : 'Voorbeelden weergeven');
+    $('examples-label').textContent = expanded ? 'Voorbeelden' : 'Openen';
+  }
   function toggleExamples() {
-    state.expanded = !state.expanded;
     hideSpecs(true);
-    $('examples').hidden = !state.expanded;
-    $('closed-hint').hidden = state.expanded;
-    $('toggle-examples').setAttribute('aria-expanded', String(state.expanded));
+    setExamplesExpanded(!state.expanded);
+  }
+  function closeExamplesAfterChoice() {
+    hideSpecs(true);
+    setExamplesExpanded(false);
   }
   function updateSelectedCards() {
     const category = categories[state.category];
@@ -196,7 +207,11 @@
     });
   }
   function selectPart(part, category, source) {
-    if (state.selected[category.id] === part.id) { status('Dit onderdeel zit al in je koker.'); return; }
+    if (state.selected[category.id] === part.id) {
+      status('Dit onderdeel zit al in je koker.');
+      closeExamplesAfterChoice();
+      return;
+    }
     const replaced = Boolean(state.selected[category.id]);
     state.selected[category.id] = part.id;
     save();
@@ -207,6 +222,7 @@
     if (state.inspected === part.id) $('spec-hint').textContent = 'Dit onderdeel zit in je koker.';
     $('welcome-note').classList.add('quiet');
     if (source) animateToTube(part, source);
+    closeExamplesAfterChoice();
   }
   function removePart(category, announce = true) {
     const old = state.selected[category.id];
@@ -218,6 +234,7 @@
     if ($('list-dialog').open) renderList();
   }
   function renderTube(arrivingId) {
+    renderWorkbench();
     const entries = selectedEntries();
     const pageCount = Math.max(1, Math.ceil(entries.length / itemsPerPage));
     state.page = Math.max(0, Math.min(state.page, pageCount - 1));
@@ -253,6 +270,13 @@
       empty.append(mark, text); $('tube-items').append(empty);
     }
     $('welcome-note').classList.toggle('quiet', entries.length > 0 || !$('specs').hidden);
+  }
+  function renderWorkbench() {
+    const caseId = state.selected.behuizing;
+    app.classList.toggle('has-case', Boolean(caseId));
+    $('workbench').setAttribute('aria-label', caseId
+      ? `Werkbank met gekozen behuizing: ${partIndex.get(caseId).part.name}`
+      : 'Lege werkbank; nog geen behuizing gekozen');
   }
   function animateToTube(part, source) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

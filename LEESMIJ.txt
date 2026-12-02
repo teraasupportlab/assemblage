@@ -8,7 +8,10 @@ Bewaar index.html, style.css, app.js en de map assets bij elkaar.
 
 BEDIENING
 - Driehoek links/rechts: wissel van onderdeel.
-- Driehoek omlaag: toon of verberg de drie voorbeelden.
+- Driehoek omlaag: laat de voorbeelden soepel naar beneden schuiven.
+- Na het kiezen schuiven de voorbeelden automatisch omhoog dicht.
+- De pijl blijft beschikbaar om de voorbeelden opnieuw te openen.
+- De werkbank is leeg totdat een behuizing is gekozen. Verwijder je de behuizing, dan verdwijnt de kast ook van de werkbank.
 - Muis boven een voorbeeld: specificaties op de halftransparante ijzeren plaat.
 - Klik op i: zet de plaat vast (ook voor aanraakschermen).
 - Klik op een voorbeeld: bewaar dat onderdeel in de koker rechts.
@@ -19,6 +22,7 @@ BEDIENING
 
 OPZET
 De werkbank past als geheel in een venster van 1000 x 500 pixels en schaalt mee met het beschikbare venster. De pagina heeft geen schuifbalken.
+Het gotische lettertype wordt overal in de interface gebruikt.
 Dit is de onderdelenkiezer. De onderdelen worden nog niet fysiek in de pc gemonteerd. Er is geen automatische compatibiliteitsbeoordeling.
 De catalogus bevat 9 categorieën met elk 3 keuzes. Alleen de drie processoren gebruiken echte productnamen en gecontroleerde fabrikantspecificaties. De overige onderdelen zijn oefenmodellen. De gegenereerde productafbeeldingen zijn illustratief; leid fysieke details niet uit de afbeeldingen af.
 De keuzes worden in deze browser op dit apparaat bewaard, zolang browseropslag beschikbaar is.
@@ -28,6 +32,7 @@ index.html: structuur
 style.css: de volledige opmaak
 app.js: catalogus en interactie
 assets/werkbank.webp: werkbankachtergrond
+assets/werkbank-leeg.webp: lege werkbank, voordat een behuizing wordt gekozen
 assets/onderdelen.webp: productafbeeldingen (sprite-atlas)
 assets/roest.webp: fotografische roesttextuur
 assets/metaal.svg: alternatieve procedurele metaaltextuur

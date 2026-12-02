@@ -11,6 +11,7 @@
 <body>
   <div id="viewport">
     <main id="app" aria-label="PC assemblage: kies je onderdelen">
+      <div id="case-scene" class="case-scene" aria-hidden="true"></div>
       <header class="topbar metal bolts">
         <h1>PC ASSEMBLAGE</h1>
         <span class="brand">Ter AA <span>| ICT</span></span>
@@ -27,11 +28,10 @@
           <button id="toggle-examples" class="drop-button metal" aria-expanded="true" aria-controls="examples"><span class="triangle down"></span><span class="sr-only">Voorbeelden in- of uitklappen</span></button>
           <span class="small-label" id="examples-label">Voorbeelden</span>
         </div>
-        <div id="examples" class="examples"></div>
-        <div id="closed-hint" class="closed-hint metal" hidden><span class="triangle down"></span><p>Klap de voorbeelden open.</p></div>
+        <div id="examples-window" class="examples-window"><div id="examples" class="examples"></div></div>
       </section>
 
-      <section class="workbench" aria-label="Werkbank met een lege pc-behuizing">
+      <section id="workbench" class="workbench" aria-label="Lege werkbank; nog geen behuizing gekozen">
         <div class="workbench-label"><span class="tiny-rule"></span> DE WERKBANK</div>
         <div id="welcome-note" class="welcome-note"><span>Jouw pc begint hier.</span><p>Bekijk de onderdelen links.<br>Bewaar je keuze in de koker.</p></div>
       </section>
@@ -63,8 +63,8 @@
       <dialog id="help-dialog" class="modal metal bolts" aria-labelledby="help-title">
         <div class="modal-heading"><div><span class="eyebrow">AAN DE SLAG</span><h2 id="help-title">Jouw assemblagewerkbank</h2></div><button class="small-button" data-close-dialog aria-label="Hulp sluiten">×</button></div>
         <div class="help-grid">
-          <div><h3>Een onderdeel bekijken</h3><p>Wissel van onderdeel met de driehoeken links en rechts. De driehoek omlaag klapt de voorbeelden open of dicht.</p><h3>Specificaties lezen</h3><p>Wijs een voorbeeld aan voor de specificaties. Met <b>i</b> zet je de plaat vast; handig op een aanraakscherm.</p></div>
-          <div><h3>Een keuze bewaren</h3><p>Klik op een voorbeeld om het in de koker te bewaren. Een ander voorbeeld vervangt je keuze. Met <b>×</b> verwijder je het.</p><h3>Lees en vergelijk</h3><p>Vergelijk socket, geheugentype, formaat en aansluitingen. Controleer zelf of je keuzes samen passen.</p></div>
+          <div><h3>Een onderdeel bekijken</h3><p>Wissel van onderdeel met de driehoeken links en rechts. Klik op de driehoek omlaag om de voorbeelden naar beneden te laten schuiven.</p><h3>Specificaties lezen</h3><p>Wijs een voorbeeld aan voor de specificaties. Met <b>i</b> zet je de plaat vast; handig op een aanraakscherm.</p></div>
+          <div><h3>Een keuze bewaren</h3><p>Klik op een voorbeeld: het gaat naar de koker en de voorbeelden schuiven omhoog dicht. Een ander voorbeeld vervangt je keuze. Met <b>×</b> verwijder je het.</p><h3>Lees en vergelijk</h3><p>Vergelijk socket, geheugentype, formaat en aansluitingen. Controleer zelf of je keuzes samen passen.</p></div>
         </div>
         <div class="help-bottom"><p><b>Toetsen:</b> links/rechts = onderdeel wisselen · omlaag = voorbeelden · Tab en Enter = kiezen · Esc = sluiten.</p><p>De afbeeldingen zijn illustratief. De catalogus bevat oefenmodellen en drie echte processoren met een link naar de fabrikant. Je keuzes blijven op dit apparaat bewaard.</p></div>
         <div class="dialog-actions"><button class="metal-button primary" data-close-dialog>Terug naar de werkbank</button></div>
