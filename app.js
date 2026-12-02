@@ -1,0 +1,346 @@
+(() => {
+  'use strict';
+
+  // Houd de grote textuur buiten CSS-variabelen met een begrensde waardeomvang.
+  const embeddedRust = document.getElementById('embedded-rust');
+  if (embeddedRust) {
+    const bytes = Uint8Array.from(atob(embeddedRust.textContent.trim()), char => char.charCodeAt(0));
+    const textureUrl = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' }));
+    document.documentElement.style.setProperty('--steel', `url("${textureUrl}")`);
+    embeddedRust.remove();
+  }
+
+  const categories = [
+    { id: 'moederbord', name: 'Moederbord', parts: [
+      { id: 'mb-am5', name: 'AM5 · B650', subtitle: 'ATX · DDR5', sprite: 0, specs: [['Socket', 'AM5'], ['Geheugen', 'DDR5 · 4 DIMM-slots'], ['Formaat', 'ATX · 305 × 244 mm'], ['Opslag', 'M.2 NVMe + SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']] },
+      { id: 'mb-intel', name: 'LGA 1700 · B660', subtitle: 'micro-ATX · DDR4', sprite: 1, specs: [['Socket', 'LGA 1700'], ['Geheugen', 'DDR4 · 2 DIMM-slots'], ['Formaat', 'micro-ATX · 244 × 244 mm'], ['Opslag', 'M.2 NVMe + SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']] },
+      { id: 'mb-am4', name: 'AM4 · B550', subtitle: 'micro-ATX · DDR4', sprite: 2, specs: [['Socket', 'AM4'], ['Geheugen', 'DDR4 · 4 DIMM-slots'], ['Formaat', 'micro-ATX · 244 × 244 mm'], ['Opslag', 'M.2 NVMe + SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']] }
+    ] },
+    { id: 'processor', name: 'Processor', parts: [
+      { id: 'cpu-7600', name: 'AMD Ryzen 5 7600', subtitle: 'AM5 · 6 cores', sprite: 3, specs: [['Socket', 'AM5'], ['Cores / threads', '6 / 12'], ['Geheugentype', 'DDR5'], ['Standaard-TDP', '65 W'], ['Ingebouwde GPU', 'AMD Radeon Graphics']], source: 'https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html' },
+      { id: 'cpu-12400', name: 'Intel Core i5-12400', subtitle: 'LGA 1700 · 6 cores', sprite: 4, specs: [['Socket', 'FCLGA 1700'], ['Cores / threads', '6 / 12'], ['Geheugentype', 'DDR4 óf DDR5; hangt af van bord'], ['Basis / max. turbo', '65 W / 117 W'], ['Ingebouwde GPU', 'Intel UHD Graphics 730']], source: 'https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html' },
+      { id: 'cpu-5600', name: 'AMD Ryzen 5 5600', subtitle: 'AM4 · 6 cores', sprite: 5, specs: [['Socket', 'AM4'], ['Cores / threads', '6 / 12'], ['Geheugentype', 'DDR4'], ['Standaard-TDP', '65 W'], ['Ingebouwde GPU', 'Geen; aparte videokaart nodig']], source: 'https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html' }
+    ] },
+    { id: 'geheugen', name: 'Werkgeheugen', parts: [
+      { id: 'ram-ddr5', name: 'DDR5 · 16 GB', subtitle: '2 × 8 GB · DIMM', sprite: 6, specs: [['Generatie', 'DDR5'], ['Formaat', 'DIMM · desktop'], ['Capaciteit', '16 GB · 2 × 8 GB'], ['Snelheid', '5200 MT/s'], ['Contacten', '288 pins · DDR5-uitsparing']] },
+      { id: 'ram-ddr4', name: 'DDR4 · 16 GB', subtitle: '2 × 8 GB · DIMM', sprite: 6, specs: [['Generatie', 'DDR4'], ['Formaat', 'DIMM · desktop'], ['Capaciteit', '16 GB · 2 × 8 GB'], ['Snelheid', '3200 MT/s'], ['Contacten', '288 pins · DDR4-uitsparing']] },
+      { id: 'ram-sodimm', name: 'DDR4 · 16 GB', subtitle: '1 × 16 GB · SO-DIMM', sprite: 7, specs: [['Generatie', 'DDR4'], ['Formaat', 'SO-DIMM · laptop / mini-pc'], ['Capaciteit', '16 GB · 1 × 16 GB'], ['Snelheid', '3200 MT/s'], ['Contacten', '260 pins']] }
+    ] },
+    { id: 'koeling', name: 'Koeling', parts: [
+      { id: 'cool-universal', name: 'Towerkoeler 120', subtitle: 'AM4 · AM5 · LGA 1700', sprite: 8, specs: [['Montagebeugels', 'AM4 / AM5 / LGA 1700'], ['Hoogte', '155 mm'], ['Ventilator', '120 mm · 4-pins PWM'], ['Aansluiting', 'CPU_FAN op moederbord'], ['Koelpasta', 'Los aanbrengen']] },
+      { id: 'cool-am4', name: 'Compacte AM4-koeler', subtitle: 'Alleen AM4 · 54 mm', sprite: 8, specs: [['Montagebeugel', 'AM4'], ['Hoogte', '54 mm'], ['Ventilator', '92 mm · 4-pins PWM'], ['Aansluiting', 'CPU_FAN op moederbord'], ['Koelpasta', 'Vooraf aangebracht']] },
+      { id: 'cool-legacy', name: 'Low-profile Intel', subtitle: 'LGA 115x / 1200', sprite: 8, specs: [['Montagebeugels', 'LGA 115x / LGA 1200'], ['Hoogte', '47 mm'], ['Ventilator', '92 mm · 4-pins PWM'], ['Aansluiting', 'CPU_FAN op moederbord'], ['Koelpasta', 'Los aanbrengen']] }
+    ] },
+    { id: 'opslag', name: 'Opslag', parts: [
+      { id: 'ssd-nvme', name: 'NVMe SSD · 1 TB', subtitle: 'M.2 2280 · PCIe 4.0', sprite: 10, specs: [['Capaciteit', '1 TB'], ['Formaat', 'M.2 2280'], ['Interface', 'NVMe · PCIe 4.0 ×4'], ['Aansluiting', 'M.2 Key M op moederbord'], ['Voeding', 'Via M.2-slot']] },
+      { id: 'ssd-sata', name: 'SATA SSD · 500 GB', subtitle: '2,5 inch · SATA', sprite: 13, specs: [['Capaciteit', '500 GB'], ['Formaat', '2,5 inch'], ['Interface', 'SATA 6 Gbit/s'], ['Datakabel', 'SATA naar moederbord'], ['Voeding', 'SATA-voedingsstekker']] },
+      { id: 'hdd-sata', name: 'Harde schijf · 2 TB', subtitle: '3,5 inch · SATA', sprite: 12, specs: [['Capaciteit', '2 TB'], ['Formaat', '3,5 inch'], ['Interface', 'SATA 6 Gbit/s'], ['Datakabel', 'SATA naar moederbord'], ['Voeding', 'SATA-voedingsstekker']] }
+    ] },
+    { id: 'voeding', name: 'Voeding', parts: [
+      { id: 'psu-550', name: 'ATX · 550 W', subtitle: '24-pins + CPU 4+4', sprite: 9, specs: [['Formaat', 'ATX'], ['Vermogen', '550 W'], ['Moederbord', '24-pins ATX'], ['Processor', '4+4-pins EPS'], ['Overige stekkers', '1 × PCIe 6+2; 4 × SATA']] },
+      { id: 'psu-750', name: 'ATX · 750 W', subtitle: 'Modulair · PCIe 2 × 8', sprite: 9, specs: [['Formaat', 'ATX'], ['Vermogen', '750 W'], ['Moederbord', '24-pins ATX'], ['Processor', '4+4-pins EPS'], ['Overige stekkers', '2 × PCIe 6+2; 6 × SATA']] },
+      { id: 'psu-sfx', name: 'SFX · 450 W', subtitle: 'Compact · 125 × 100 mm', sprite: 9, specs: [['Formaat', 'SFX · compact'], ['Vermogen', '450 W'], ['Moederbord', '24-pins ATX'], ['Processor', '4+4-pins EPS'], ['Montage', 'ATX-kast: adapter nodig']] }
+    ] },
+    { id: 'videokaart', name: 'Videokaart', parts: [
+      { id: 'gpu-8', name: 'Videokaart · 8 GB', subtitle: '240 mm · 1 × 8-pins', sprite: 11, specs: [['Aansluiting', 'PCIe ×16'], ['Videogeheugen', '8 GB'], ['Lengte', '240 mm · 2 slots'], ['Extra voeding', '1 × 8-pins PCIe'], ['Vermogen kaart', '160 W']] },
+      { id: 'gpu-16', name: 'Videokaart · 16 GB', subtitle: '310 mm · 2 × 8-pins', sprite: 11, specs: [['Aansluiting', 'PCIe ×16'], ['Videogeheugen', '16 GB'], ['Lengte', '310 mm · 2,5 slots'], ['Extra voeding', '2 × 8-pins PCIe'], ['Vermogen kaart', '250 W']] },
+      { id: 'gpu-4', name: 'Videokaart · 4 GB', subtitle: '170 mm · zonder kabel', sprite: 11, specs: [['Aansluiting', 'PCIe ×16'], ['Videogeheugen', '4 GB'], ['Lengte', '170 mm · 2 slots'], ['Extra voeding', 'Niet nodig'], ['Vermogen kaart', '75 W · via PCIe-slot']] }
+    ] },
+    { id: 'koelpasta', name: 'Koelpasta', parts: [
+      { id: 'paste-2', name: 'Koelpasta · 2 gram', subtitle: 'Spuit · niet geleidend', sprite: 14, specs: [['Verpakking', 'Doseerspuit · 2 gram'], ['Elektrisch', 'Niet geleidend'], ['Gebruik', 'Tussen CPU en koeler'], ['Vooraf aangebracht?', 'Dan geen extra laag toevoegen'], ['Voorbereiding', 'Oude pasta eerst verwijderen']] },
+      { id: 'paste-4', name: 'Koelpasta · 4 gram', subtitle: 'Spuit · niet geleidend', sprite: 14, specs: [['Verpakking', 'Doseerspuit · 4 gram'], ['Elektrisch', 'Niet geleidend'], ['Gebruik', 'Tussen CPU en koeler'], ['Vooraf aangebracht?', 'Dan geen extra laag toevoegen'], ['Voorbereiding', 'Oude pasta eerst verwijderen']] },
+      { id: 'paste-8', name: 'Koelpasta · 8 gram', subtitle: 'Spuit · niet geleidend', sprite: 14, specs: [['Verpakking', 'Doseerspuit · 8 gram'], ['Elektrisch', 'Niet geleidend'], ['Gebruik', 'Tussen CPU en koeler'], ['Vooraf aangebracht?', 'Dan geen extra laag toevoegen'], ['Voorbereiding', 'Oude pasta eerst verwijderen']] }
+    ] },
+    { id: 'behuizing', name: 'Behuizing', parts: [
+      { id: 'case-atx', name: 'ATX mid-tower', subtitle: 'ATX · micro-ATX · ITX', sprite: 15, specs: [['Moederbord', 'ATX / micro-ATX / Mini-ITX'], ['Voedingsformaat', 'ATX'], ['Max. koelerhoogte', '160 mm'], ['Max. videokaart', '330 mm'], ['Schijfruimte', '2 × 3,5 inch; 2 × 2,5 inch']] },
+      { id: 'case-matx', name: 'micro-ATX mini-tower', subtitle: 'micro-ATX · Mini-ITX', sprite: 15, specs: [['Moederbord', 'micro-ATX / Mini-ITX'], ['Voedingsformaat', 'ATX'], ['Max. koelerhoogte', '150 mm'], ['Max. videokaart', '280 mm'], ['Schijfruimte', '1 × 3,5 inch; 2 × 2,5 inch']] },
+      { id: 'case-itx', name: 'Compacte ITX-kast', subtitle: 'Mini-ITX · SFX-voeding', sprite: 15, specs: [['Moederbord', 'Mini-ITX · 170 × 170 mm'], ['Voedingsformaat', 'SFX'], ['Max. koelerhoogte', '55 mm'], ['Max. videokaart', '200 mm'], ['Schijfruimte', '2 × 2,5 inch']] }
+    ] }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const app = $('app');
+  const storageKey = 'ter-aa-pc-assemblage-roest-v1';
+  const itemsPerPage = 3;
+  const partIndex = new Map();
+  categories.forEach(category => category.parts.forEach(part => partIndex.set(part.id, { part, category })));
+  const state = { category: 0, expanded: true, selected: {}, page: 0, pinned: false, inspected: null };
+  let statusTimer;
+  let touchStartX;
+
+  function resize() {
+    document.documentElement.style.setProperty('--fit', String(Math.min(window.innerWidth / 1000, window.innerHeight / 500)));
+  }
+  function spriteStyle(index) {
+    return `--sprite-x:${(index % 4) * 100 / 3}%;--sprite-y:${Math.floor(index / 4) * 100 / 3}%`;
+  }
+  function sprite(index) {
+    const el = document.createElement('span');
+    el.className = 'part-art';
+    el.style.cssText = spriteStyle(index);
+    el.setAttribute('aria-hidden', 'true');
+    return el;
+  }
+  function selectedEntries() {
+    return categories.filter(category => state.selected[category.id]).map(category => ({ category, part: partIndex.get(state.selected[category.id]).part }));
+  }
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify(state.selected)); } catch (_) { /* De werkbank blijft werken zonder opslagtoegang. */ }
+  }
+  function restore() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+      if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return;
+      for (const category of categories) {
+        if (typeof saved[category.id] === 'string' && category.parts.some(part => part.id === saved[category.id])) state.selected[category.id] = saved[category.id];
+      }
+    } catch (_) { /* Een ongeldige of onbereikbare opslag wordt overgeslagen. */ }
+  }
+  function status(message, persistent = false) {
+    clearTimeout(statusTimer);
+    $('status').textContent = message;
+    if (!persistent) statusTimer = setTimeout(() => { $('status').textContent = 'Wijs een voorbeeld aan voor de specificaties.'; }, 5500);
+  }
+  function hideSpecs(force = false) {
+    if (state.pinned && !force) return;
+    state.pinned = false;
+    state.inspected = null;
+    $('specs').hidden = true;
+    $('specs').classList.remove('pinned');
+    $('close-specs').hidden = true;
+    $('welcome-note').classList.toggle('quiet', selectedEntries().length > 0);
+  }
+  function showSpecs(part, category, pinned = false) {
+    if (state.pinned && !pinned) return;
+    state.pinned = pinned;
+    state.inspected = part.id;
+    $('specs').classList.toggle('pinned', pinned);
+    $('close-specs').hidden = !pinned;
+    $('spec-art').style.cssText = spriteStyle(part.sprite);
+    $('spec-model').textContent = part.name;
+    $('spec-category').textContent = category.name;
+    $('spec-rows').replaceChildren();
+    part.specs.forEach(([label, value]) => {
+      const dt = document.createElement('dt'); dt.textContent = label;
+      const dd = document.createElement('dd'); dd.textContent = value;
+      $('spec-rows').append(dt, dd);
+    });
+    $('spec-source').hidden = !part.source;
+    if (part.source) $('spec-source').href = part.source;
+    else $('spec-source').removeAttribute('href');
+    $('spec-hint').textContent = state.selected[category.id] === part.id ? 'Dit onderdeel zit in je koker.' : 'Klik op het voorbeeld om het te bewaren.';
+    $('specs').hidden = false;
+    $('specs').style.top = `${Math.max(57, Math.min(132, 449 - $('specs').offsetHeight))}px`;
+    $('welcome-note').classList.add('quiet');
+  }
+  function renderExamples() {
+    const category = categories[state.category];
+    $('category-name').textContent = category.name;
+    $('category-name').style.fontSize = category.name.length > 11 ? '26px' : '30px';
+    $('category-count').textContent = `${state.category + 1} / ${categories.length}`;
+    $('examples').replaceChildren();
+    category.parts.forEach(part => {
+      const card = document.createElement('article');
+      card.className = 'example' + (state.selected[category.id] === part.id ? ' is-selected' : '');
+      const choose = document.createElement('button');
+      choose.className = 'part-select'; choose.type = 'button'; choose.dataset.partId = part.id;
+      choose.setAttribute('aria-label', `${part.name}, ${part.subtitle}. Kies dit onderdeel.`);
+      choose.setAttribute('aria-pressed', String(state.selected[category.id] === part.id));
+      const copy = document.createElement('span'); copy.className = 'part-copy';
+      const name = document.createElement('span'); name.className = 'part-name'; name.textContent = part.name;
+      const subtitle = document.createElement('span'); subtitle.className = 'part-subtitle'; subtitle.textContent = part.subtitle;
+      copy.append(name, subtitle); choose.append(sprite(part.sprite), copy);
+      choose.addEventListener('click', () => selectPart(part, category, choose));
+      const info = document.createElement('button');
+      info.className = 'part-info'; info.type = 'button'; info.textContent = 'i'; info.setAttribute('aria-label', `Specificaties van ${part.name} vastzetten`);
+      info.addEventListener('click', event => { event.stopPropagation(); showSpecs(part, category, true); });
+      card.append(choose, info);
+      if (state.selected[category.id] === part.id) {
+        const tick = document.createElement('span'); tick.className = 'selected-tick'; tick.textContent = '✓'; tick.setAttribute('aria-hidden', 'true'); card.append(tick);
+      }
+      card.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') showSpecs(part, category); });
+      card.addEventListener('pointerleave', () => { if (!card.contains(document.activeElement)) hideSpecs(); });
+      card.addEventListener('focusin', () => showSpecs(part, category));
+      card.addEventListener('focusout', event => { if (!card.contains(event.relatedTarget) && !card.matches(':hover')) hideSpecs(); });
+      $('examples').append(card);
+    });
+    $('examples').hidden = !state.expanded;
+    $('closed-hint').hidden = state.expanded;
+    $('toggle-examples').setAttribute('aria-expanded', String(state.expanded));
+  }
+  function setCategory(delta) {
+    if (document.querySelector('dialog[open]')) return;
+    hideSpecs(true);
+    state.category = (state.category + delta + categories.length) % categories.length;
+    renderExamples();
+    status(`${categories[state.category].name} · ${state.category + 1} van ${categories.length}`);
+  }
+  function toggleExamples() {
+    state.expanded = !state.expanded;
+    hideSpecs(true);
+    $('examples').hidden = !state.expanded;
+    $('closed-hint').hidden = state.expanded;
+    $('toggle-examples').setAttribute('aria-expanded', String(state.expanded));
+  }
+  function updateSelectedCards() {
+    const category = categories[state.category];
+    document.querySelectorAll('.example').forEach(card => {
+      const choose = card.querySelector('.part-select');
+      const selected = state.selected[category.id] === choose.dataset.partId;
+      card.classList.toggle('is-selected', selected);
+      choose.setAttribute('aria-pressed', String(selected));
+      const existingTick = card.querySelector('.selected-tick');
+      if (selected && !existingTick) {
+        const tick = document.createElement('span'); tick.className = 'selected-tick'; tick.textContent = '✓'; tick.setAttribute('aria-hidden', 'true'); card.append(tick);
+      } else if (!selected && existingTick) existingTick.remove();
+    });
+  }
+  function selectPart(part, category, source) {
+    if (state.selected[category.id] === part.id) { status('Dit onderdeel zit al in je koker.'); return; }
+    const replaced = Boolean(state.selected[category.id]);
+    state.selected[category.id] = part.id;
+    save();
+    const entries = selectedEntries();
+    state.page = Math.floor(entries.findIndex(entry => entry.part.id === part.id) / itemsPerPage);
+    renderTube(part.id); updateSelectedCards();
+    status(`${category.name} ${replaced ? 'vervangen' : 'toegevoegd'}: ${part.name}.`);
+    if (state.inspected === part.id) $('spec-hint').textContent = 'Dit onderdeel zit in je koker.';
+    $('welcome-note').classList.add('quiet');
+    if (source) animateToTube(part, source);
+  }
+  function removePart(category, announce = true) {
+    const old = state.selected[category.id];
+    if (!old) return;
+    delete state.selected[category.id]; save(); renderTube(); updateSelectedCards();
+    if (state.inspected === old) $('spec-hint').textContent = 'Klik op het voorbeeld om het te bewaren.';
+    $('welcome-note').classList.toggle('quiet', selectedEntries().length > 0 || !$('specs').hidden);
+    if (announce) status(`${category.name} uit de koker gehaald.`);
+    if ($('list-dialog').open) renderList();
+  }
+  function renderTube(arrivingId) {
+    const entries = selectedEntries();
+    const pageCount = Math.max(1, Math.ceil(entries.length / itemsPerPage));
+    state.page = Math.max(0, Math.min(state.page, pageCount - 1));
+    $('selection-count').textContent = `${entries.length} / ${categories.length}`;
+    $('list-count').textContent = String(entries.length);
+    $('tube-page').textContent = `${state.page + 1} / ${pageCount}`;
+    $('tube-previous').disabled = state.page === 0;
+    $('tube-next').disabled = state.page === pageCount - 1;
+    $('tube-items').replaceChildren();
+    const visible = entries.slice(state.page * itemsPerPage, state.page * itemsPerPage + itemsPerPage);
+    for (let i = 0; i < itemsPerPage; i++) {
+      const slot = document.createElement('div'); slot.className = 'tube-slot';
+      const entry = visible[i];
+      if (entry) {
+        slot.dataset.storedPart = entry.part.id;
+        if (arrivingId === entry.part.id) slot.classList.add('arrived');
+        const inspect = document.createElement('button'); inspect.type = 'button'; inspect.className = 'tube-item';
+        inspect.setAttribute('aria-label', `${entry.category.name}: ${entry.part.name}. Bekijk specificaties.`);
+        inspect.append(sprite(entry.part.sprite));
+        const name = document.createElement('span'); name.className = 'tube-item-name'; name.textContent = entry.part.name; inspect.append(name);
+        inspect.addEventListener('click', () => showSpecs(entry.part, entry.category, true));
+        const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'tube-remove'; remove.textContent = '×';
+        remove.setAttribute('aria-label', `${entry.part.name} uit koker verwijderen`);
+        remove.addEventListener('click', () => { removePart(entry.category); $('open-list').focus(); });
+        slot.append(inspect, remove);
+      }
+      $('tube-items').append(slot);
+    }
+    if (!entries.length) {
+      const empty = document.createElement('div'); empty.className = 'empty-tube-message';
+      const mark = document.createElement('span'); mark.className = 'empty-mark'; mark.textContent = '+';
+      const text = document.createElement('span'); text.append('Je koker is nog leeg.', document.createElement('br'), 'Klik links op een', document.createElement('br'), 'onderdeel.');
+      empty.append(mark, text); $('tube-items').append(empty);
+    }
+    $('welcome-note').classList.toggle('quiet', entries.length > 0 || !$('specs').hidden);
+  }
+  function animateToTube(part, source) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const destination = Array.from(document.querySelectorAll('[data-stored-part]')).find(el => el.dataset.storedPart === part.id);
+    if (!destination) return;
+    const from = source.querySelector('.part-art').getBoundingClientRect();
+    const to = destination.getBoundingClientRect();
+    const stage = app.getBoundingClientRect();
+    const scale = stage.width / 1000;
+    const ghost = sprite(part.sprite); ghost.classList.add('flying-part');
+    const x = (from.left - stage.left) / scale; const y = (from.top - stage.top) / scale;
+    ghost.style.left = `${x}px`; ghost.style.top = `${y}px`;
+    app.append(ghost);
+    if (!ghost.animate) { ghost.remove(); return; }
+    const endX = (to.left + to.width / 2 - stage.left) / scale - 39 - x;
+    const endY = (to.top + to.height / 2 - stage.top) / scale - 39 - y;
+    const animation = ghost.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${endX}px,${endY}px) scale(.65)`, opacity: .35 }], { duration: 450, easing: 'cubic-bezier(.2,.7,.25,1)' });
+    animation.onfinish = () => ghost.remove(); animation.oncancel = () => ghost.remove();
+  }
+  function openDialog(dialog) {
+    hideSpecs(true);
+    if (!dialog.open) dialog.showModal();
+  }
+  function renderList() {
+    $('build-list').replaceChildren();
+    for (const category of categories) {
+      const part = state.selected[category.id] ? partIndex.get(state.selected[category.id]).part : null;
+      const row = document.createElement('div'); row.className = 'build-row' + (part ? '' : ' empty');
+      if (part) row.append(sprite(part.sprite));
+      const copy = document.createElement('div'); copy.className = 'build-row-copy';
+      const title = document.createElement('strong'); title.textContent = part ? part.name : category.name;
+      const subtitle = document.createElement('small'); subtitle.textContent = part ? category.name : 'Nog niet gekozen';
+      copy.append(title, subtitle); row.append(copy);
+      if (part) {
+        const remove = document.createElement('button'); remove.className = 'tube-remove'; remove.textContent = '×'; remove.setAttribute('aria-label', `${part.name} verwijderen`);
+        remove.addEventListener('click', () => { removePart(category); $('download-list').focus(); }); row.append(remove);
+      }
+      $('build-list').append(row);
+    }
+    $('download-list').disabled = selectedEntries().length === 0;
+    $('clear-selection').disabled = selectedEntries().length === 0;
+  }
+  function downloadList() {
+    const lines = ['PC ASSEMBLAGE — TER AA ICT', 'Mijn onderdelenkeuze', '', 'Naam leerling: ________________________', 'Klas: _________________________________', 'Datum: ' + new Date().toLocaleDateString('nl-NL'), '', ''];
+    for (const { category, part } of selectedEntries()) {
+      lines.push(category.name.toUpperCase(), part.name);
+      for (const [label, value] of part.specs) lines.push(`  ${label}: ${value}`);
+      if (part.source) lines.push('  Fabrikant: ' + part.source);
+      lines.push('');
+    }
+    lines.push('Mijn onderbouwing: waarom passen deze onderdelen bij elkaar?', '', '________________________________________________________', '________________________________________________________', '________________________________________________________', '', 'Controleer zelf de compatibiliteit. Bewaren in de koker is geen compatibiliteitscontrole.');
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = url; link.download = 'PC-assemblage-mijn-bouwlijst.txt'; document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status('Je bouwlijst is gedownload.');
+  }
+
+  $('previous-category').addEventListener('click', () => setCategory(-1));
+  $('next-category').addEventListener('click', () => setCategory(1));
+  $('toggle-examples').addEventListener('click', toggleExamples);
+  $('close-specs').addEventListener('click', () => { hideSpecs(true); $('toggle-examples').focus(); });
+  $('tube-previous').addEventListener('click', () => { state.page--; hideSpecs(true); renderTube(); });
+  $('tube-next').addEventListener('click', () => { state.page++; hideSpecs(true); renderTube(); });
+  $('open-help').addEventListener('click', () => openDialog($('help-dialog')));
+  $('open-list').addEventListener('click', () => { renderList(); openDialog($('list-dialog')); });
+  $('clear-selection').addEventListener('click', () => openDialog($('clear-dialog')));
+  $('confirm-clear').addEventListener('click', () => {
+    state.selected = {}; state.page = 0; save(); renderTube(); updateSelectedCards(); renderList(); $('clear-dialog').close(); status('De koker is leeg.');
+  });
+  $('download-list').addEventListener('click', downloadList);
+  document.querySelectorAll('[data-close-dialog]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+  document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  }));
+  document.addEventListener('keydown', event => {
+    if (document.querySelector('dialog[open]')) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName) || event.target.isContentEditable) return;
+    if (event.key === 'ArrowLeft') { event.preventDefault(); setCategory(-1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); setCategory(1); }
+    if (event.key === 'ArrowDown') { event.preventDefault(); toggleExamples(); }
+    if (event.key === 'Escape') hideSpecs(true);
+  });
+  $('category-name').addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+  $('category-name').addEventListener('touchend', event => { const delta = event.changedTouches[0].clientX - touchStartX; if (Math.abs(delta) > 30) setCategory(delta < 0 ? 1 : -1); }, { passive: true });
+  window.addEventListener('resize', resize);
+  restore(); resize(); renderExamples(); renderTube();
+})();

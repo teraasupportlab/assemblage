@@ -1,0 +1,47 @@
+PC ASSEMBLAGE — TER AA ICT
+
+Dit pakket bevat de werkende HTML-versie van de roestige onderdelenkiezer.
+
+GEBRUIK
+Open index.html in Chrome, Edge of Firefox. De bestanden werken lokaal en op GitHub Pages.
+Bewaar index.html, style.css, app.js en de map assets bij elkaar.
+
+BEDIENING
+- Driehoek links/rechts: wissel van onderdeel.
+- Driehoek omlaag: toon of verberg de drie voorbeelden.
+- Muis boven een voorbeeld: specificaties op de halftransparante ijzeren plaat.
+- Klik op i: zet de plaat vast (ook voor aanraakschermen).
+- Klik op een voorbeeld: bewaar dat onderdeel in de koker rechts.
+- Een andere keuze in dezelfde categorie vervangt het vorige onderdeel.
+- Gebruik de driehoeken onderaan de koker om door de inhoud te bladeren.
+- Met x verwijder je een onderdeel.
+- Bouwlijst: bekijk alle keuzes en download ze als tekstbestand voor je portfolio.
+
+OPZET
+De werkbank past als geheel in een venster van 1000 x 500 pixels en schaalt mee met het beschikbare venster. De pagina heeft geen schuifbalken.
+Dit is de onderdelenkiezer. De onderdelen worden nog niet fysiek in de pc gemonteerd. Er is geen automatische compatibiliteitsbeoordeling.
+De catalogus bevat 9 categorieën met elk 3 keuzes. Alleen de drie processoren gebruiken echte productnamen en gecontroleerde fabrikantspecificaties. De overige onderdelen zijn oefenmodellen. De gegenereerde productafbeeldingen zijn illustratief; leid fysieke details niet uit de afbeeldingen af.
+De keuzes worden in deze browser op dit apparaat bewaard, zolang browseropslag beschikbaar is.
+
+BESTANDEN
+index.html: structuur
+style.css: de volledige opmaak
+app.js: catalogus en interactie
+assets/werkbank.webp: werkbankachtergrond
+assets/onderdelen.webp: productafbeeldingen (sprite-atlas)
+assets/roest.webp: fotografische roesttextuur
+assets/metaal.svg: alternatieve procedurele metaaltextuur
+assets/plaat.svg: doorzichtige metaalstructuur voor de specificaties
+assets/UnifrakturCook-Bold.ttf: ingebouwd gotisch lettertype
+assets/OFL-UnifrakturCook.txt: licentie van het lettertype
+
+BRONNEN PROCESSOREN (gecontroleerd 2 december 2026)
+AMD Ryzen 5 7600:
+https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html
+Intel Core i5-12400:
+https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html
+AMD Ryzen 5 5600:
+https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html
+
+LETTERTYPE
+UnifrakturCook, ingebouwd onder de SIL Open Font License. De lettertypelicentie staat bij de assets.

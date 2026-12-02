@@ -1,1 +1,84 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102239"><title>Ter AA PC Lab | index.html</title><link rel="stylesheet" href="assets/style.css"></head><body data-page="index"><div id="app" class="app"></div><script src="assets/app.js"></script></body></html>
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PC Assemblage — Ter AA ICT</title>
+  <meta name="description" content="Een interactieve onderdelenkiezer voor PC-assemblage, in een werkplaats van roestig metaal.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="viewport">
+    <main id="app" aria-label="PC assemblage: kies je onderdelen">
+      <header class="topbar metal bolts">
+        <h1>PC ASSEMBLAGE</h1>
+        <span class="brand">Ter AA <span>| ICT</span></span>
+      </header>
+
+      <section class="catalogue" aria-label="Onderdelencatalogus">
+        <div class="selector metal bolts">
+          <button id="previous-category" class="arrow-button" aria-label="Vorig type onderdeel"><span class="triangle left"></span></button>
+          <div class="category-field"><h2 id="category-name">Moederbord</h2></div>
+          <button id="next-category" class="arrow-button" aria-label="Volgend type onderdeel"><span class="triangle right"></span></button>
+        </div>
+        <div class="drop-row">
+          <span id="category-count" class="small-label">1 / 9</span>
+          <button id="toggle-examples" class="drop-button metal" aria-expanded="true" aria-controls="examples"><span class="triangle down"></span><span class="sr-only">Voorbeelden in- of uitklappen</span></button>
+          <span class="small-label" id="examples-label">Voorbeelden</span>
+        </div>
+        <div id="examples" class="examples"></div>
+        <div id="closed-hint" class="closed-hint metal" hidden><span class="triangle down"></span><p>Klap de voorbeelden open.</p></div>
+      </section>
+
+      <section class="workbench" aria-label="Werkbank met een lege pc-behuizing">
+        <div class="workbench-label"><span class="tiny-rule"></span> DE WERKBANK</div>
+        <div id="welcome-note" class="welcome-note"><span>Jouw pc begint hier.</span><p>Bekijk de onderdelen links.<br>Bewaar je keuze in de koker.</p></div>
+      </section>
+
+      <aside id="specs" class="specs bolts" aria-labelledby="specs-title" hidden>
+        <div class="spec-header"><span class="eyebrow">CATALOGUSGEGEVENS</span><button id="close-specs" class="small-button" aria-label="Specificaties sluiten" hidden>×</button></div>
+        <h2 id="specs-title">Specificaties</h2>
+        <div class="spec-part"><span id="spec-art" class="part-art" aria-hidden="true"></span><div><h3 id="spec-model"></h3><span id="spec-category"></span></div></div>
+        <dl id="spec-rows"></dl>
+        <a id="spec-source" class="source-link" target="_blank" rel="noopener noreferrer" hidden>Fabrikantspecificaties</a>
+        <div class="spec-foot" id="spec-hint">Klik op het voorbeeld om het te bewaren.</div>
+      </aside>
+
+      <aside class="tube" aria-labelledby="tube-title">
+        <div class="tube-rim metal bolts"><h2 id="tube-title">GEKOZEN</h2><span id="selection-count">0 / 9</span></div>
+        <div class="tube-opening"><div id="tube-items" class="tube-items"></div></div>
+        <div class="tube-base metal">
+          <button id="tube-previous" class="tube-arrow" aria-label="Vorige onderdelen in de koker"><span class="triangle left"></span></button>
+          <span id="tube-page" aria-live="polite">1 / 1</span>
+          <button id="tube-next" class="tube-arrow" aria-label="Volgende onderdelen in de koker"><span class="triangle right"></span></button>
+        </div>
+      </aside>
+
+      <footer class="bottom-bar metal bolts">
+        <p id="status" role="status" aria-live="polite">Wijs een voorbeeld aan voor de specificaties.</p>
+        <div class="footer-buttons"><button id="open-list" class="metal-button">Bouwlijst <span id="list-count">0</span></button><button id="open-help" class="metal-button"><span class="help-icon">?</span> Hulp</button></div>
+      </footer>
+
+      <dialog id="help-dialog" class="modal metal bolts" aria-labelledby="help-title">
+        <div class="modal-heading"><div><span class="eyebrow">AAN DE SLAG</span><h2 id="help-title">Jouw assemblagewerkbank</h2></div><button class="small-button" data-close-dialog aria-label="Hulp sluiten">×</button></div>
+        <div class="help-grid">
+          <div><h3>Een onderdeel bekijken</h3><p>Wissel van onderdeel met de driehoeken links en rechts. De driehoek omlaag klapt de voorbeelden open of dicht.</p><h3>Specificaties lezen</h3><p>Wijs een voorbeeld aan voor de specificaties. Met <b>i</b> zet je de plaat vast; handig op een aanraakscherm.</p></div>
+          <div><h3>Een keuze bewaren</h3><p>Klik op een voorbeeld om het in de koker te bewaren. Een ander voorbeeld vervangt je keuze. Met <b>×</b> verwijder je het.</p><h3>Lees en vergelijk</h3><p>Vergelijk socket, geheugentype, formaat en aansluitingen. Controleer zelf of je keuzes samen passen.</p></div>
+        </div>
+        <div class="help-bottom"><p><b>Toetsen:</b> links/rechts = onderdeel wisselen · omlaag = voorbeelden · Tab en Enter = kiezen · Esc = sluiten.</p><p>De afbeeldingen zijn illustratief. De catalogus bevat oefenmodellen en drie echte processoren met een link naar de fabrikant. Je keuzes blijven op dit apparaat bewaard.</p></div>
+        <div class="dialog-actions"><button class="metal-button primary" data-close-dialog>Terug naar de werkbank</button></div>
+      </dialog>
+
+      <dialog id="list-dialog" class="modal list-modal metal bolts" aria-labelledby="list-title">
+        <div class="modal-heading"><div><span class="eyebrow">MIJN ONDERDELEN</span><h2 id="list-title">Bouwlijst</h2></div><button class="small-button" data-close-dialog aria-label="Bouwlijst sluiten">×</button></div>
+        <div id="build-list" class="build-list"></div>
+        <div class="dialog-actions"><button id="clear-selection" class="metal-button">Koker leegmaken</button><button id="download-list" class="metal-button primary">Bouwlijst downloaden</button></div>
+      </dialog>
+
+      <dialog id="clear-dialog" class="modal confirm-modal metal bolts" aria-labelledby="clear-title"><h2 id="clear-title">Koker leegmaken?</h2><p>Alle gekozen onderdelen worden uit je bouwlijst gehaald.</p><div class="dialog-actions"><button class="metal-button" data-close-dialog>Annuleren</button><button id="confirm-clear" class="metal-button primary">Leegmaken</button></div></dialog>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
