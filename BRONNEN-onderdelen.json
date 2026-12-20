@@ -1,0 +1,297 @@
+{
+  "onderdelen": [
+    {
+      "id": "cpu-7600",
+      "model": "AMD Ryzen 5 7600",
+      "sku": "100-100001015BOX",
+      "specificaties": [
+        "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html",
+        "https://comfy.ua/ua/processor-amd-ryzen-5-7600-100-000001015.html"
+      ],
+      "foto": "https://cdn.comfy.ua/media/catalog/product/_/-/_-1_32_147.jpg",
+      "bestand": "assets/producten/amd-ryzen-5-7600.jpg",
+      "toelichting": "Recht vooraanzicht van echte 7600 met leesbare modelopdruk en gekartelde AM5-IHS. Niet de generieke Ryzen-afbeelding uit de box. Wit vlak buiten deze PCB-bounds wegsnijden via CSS-wrapper overflow:hidden; binnen de top-/bodemnotch blijft een klein wit stukje van de originele achtergrond zichtbaar."
+    },
+    {
+      "id": "cpu-12400",
+      "model": "Intel Core i5-12400",
+      "sku": "BX8071512400",
+      "specificaties": [
+        "https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+        "https://arteus.pe/products/intel-core-i5-12400-procesador-4-4ghz-18mb-lga1700-117w"
+      ],
+      "foto": "https://arteus.pe/cdn/shop/files/BX8071512400-3_1024x.jpg?v=1750746509",
+      "bestand": "assets/producten/intel-core-i5-12400.jpg",
+      "toelichting": "Recht vooraanzicht van echte i5-12400, niet F, modelnaam en SRL4V zichtbaar. Rechthoekige LGA1700-printplaat, verhouding 616/738 komt overeen met 37,5/45mm. Witte marge via CSS-wrapper langs PCB-bounds croppen."
+    },
+    {
+      "id": "cpu-5600",
+      "model": "AMD Ryzen 5 5600",
+      "sku": "100-100000927BOX",
+      "specificaties": [
+        "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html",
+        "https://www.techpowerup.com/review/amd-ryzen-5-5600/2.html"
+      ],
+      "foto": "https://tpucdn.com/review/amd-ryzen-5-5600/images/cpu-front.jpg",
+      "bestand": "assets/producten/amd-ryzen-5-5600-tpu.jpg",
+      "toelichting": "Echte foto uit TechPowerUp review, hoofdstuk Unboxing & Photos. Het opschrift AMD Ryzen 5 5600 en 100-000000927 zijn leesbaar. Vierkante AM4-printplaat. Grijze fotomat ligt buiten PCB-bounds; via CSS-wrapper rechthoekig croppen. Foto-pagina via webtool gaf internalerror, maar originele HTML en img-URL zijn via urllib opgehaald en visueel geverifieerd; HTML lokaal in techpowerup5600-photos.html."
+    },
+    {
+      "id": "real-ram-ddr5",
+      "model": "Kingston FURY Beast",
+      "sku": "KF552C40BBK2-16",
+      "specificaties": [
+        "https://www.kingston.com/datasheets/KF552C40BBK2-16.pdf",
+        "https://www.kingston.com/en/memory/search?partid=KF552C40BBK2-16"
+      ],
+      "foto": "https://media.kingston.com/kingston/product/FURY_Beast_Black_DDR5_1-tn.png",
+      "bestand": "assets/producten/kingston-ddr5.png",
+      "toelichting": "5200 is een XMP-profiel, niet de JEDEC-standaardsnelheid.; Kit bevat twee modules; fabrikantsfoto toont één module.; FURY Beast Black DDR5-seriefoto van één module; dit SKU is een kit van twee modules."
+    },
+    {
+      "id": "real-ram-ddr4",
+      "model": "Corsair Vengeance LPX",
+      "sku": "CMK16GX4M2B3200C16R",
+      "specificaties": [
+        "https://www.corsair.com/ca/en/p/memory/CMK16GX4M2B3200C16R/Corsair%20Vengeance%20LPX%2016GB%20Kit%20%282x8GB%29%20DDR4-3200%20CL16%20Red-CMK16GX4M2B3200C16R",
+        "https://help.corsair.com/hc/en-us/articles/34381966388881-RAM-Memory-Module-Dimensions"
+      ],
+      "foto": "https://assets.corsair.com/image/upload/c_pad,q_85,h_1920,w_1920,f_auto/products/Memory/CMK16GX4M2B3200C16R/Gallery/VENG_LPX_RED_00.webp",
+      "bestand": "assets/producten/corsair-ddr4-red.webp",
+      "toelichting": "XMP 2.0; 3200 MT/s vereist passende BIOS-instelling en platformondersteuning.; Originele foto van de rode kit met twee DDR4-modules."
+    },
+    {
+      "id": "real-ram-sodimm",
+      "model": "Kingston ValueRAM",
+      "sku": "KVR32S22S8/16",
+      "specificaties": [
+        "https://www.kingston.com/dataSheets/KVR32S22S8_16.pdf",
+        "https://www.kingston.com/en/memory/search?partid=KVR32S22S8%2F16"
+      ],
+      "foto": "https://media.kingston.com/kingston/product/DDR4_Non-ECC_Unbuffered_SODIMM_1R_X8_1-tn.png",
+      "bestand": "assets/producten/kingston-sodimm.png",
+      "toelichting": "SO-DIMM past niet in de desktop-DIMM-slots van de aangeboden moederborden.; Originele Kingston-seriefoto van DDR4 1Rx8 SO-DIMM; exact gelinkt aan dit SKU."
+    },
+    {
+      "id": "real-ssd-nvme",
+      "model": "Samsung 980 PRO 1 TB",
+      "sku": "MZ-V8P1T0BW",
+      "specificaties": [
+        "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung-NVMe-SSD-980-PRO-Data-Sheet_Rev.2.1_10129504060695.pdf",
+        "https://www.samsung.com/uk/memory-storage/nvme-ssd/980-pro-pcle-4-0-nvme-m-2-ssd-1tb-mz-v8p1t0bw/"
+      ],
+      "foto": "https://images.samsung.com/is/image/samsung/uk-980-pro-nvme-m2-ssd-mz-v8p1t0bw-black-307022678?$1164_776_PNG$",
+      "bestand": "assets/producten/samsung-980-pro.png",
+      "toelichting": "Achterwaarts compatibel met PCIe 3.0, met lagere snelheid.; PDF-coverfoto toont 2TB en is daarom NIET de gekozen foto. De gekozen UK-productfoto toont 1TB.; Fotolabel toont duidelijk 1TB. RGB met witte achtergrond; de uitsnede vermijdt de marketingbadge linksboven."
+    },
+    {
+      "id": "real-ssd-sata",
+      "model": "Samsung 870 EVO 500 GB",
+      "sku": "MZ-77E500B/EU",
+      "specificaties": [
+        "https://www.samsung.com/nl/memory-storage/sata-ssd/870-evo-500gb-sata-3-2-5-ssd-mz-77e500b-eu/"
+      ],
+      "foto": "https://images.samsung.com/is/image/samsung/p6pim/nl/mz-77e500b-eu/gallery/nl-870-evo-sata-3-2-5-ssd-mz-77e500b-eu-371720757?$1164_776_PNG$",
+      "bestand": "assets/producten/samsung-870-evo.png",
+      "toelichting": "SATA-SSD; geen M.2-module.; Voorkant toont Samsung Solid State Drive, zonder capaciteit; bronpagina is specifiek het 500GB-SKU."
+    },
+    {
+      "id": "real-hdd-sata",
+      "model": "Seagate BarraCuda 2 TB",
+      "sku": "ST2000DM008",
+      "specificaties": [
+        "https://www.seagate.com/www-content/datasheets/pdfs/3-5-barracudaDS1900-14-2007US-en_US.pdf"
+      ],
+      "foto": "https://image.coolblue.nl/max/700xauto/products/1409584",
+      "bestand": "assets/producten/seagate-barracuda-2tb.jpg",
+      "toelichting": "Maximale sequentiële leessnelheid volgens primaire Seagate-datasheet 220 MB/s.; Gekozen foto komt van de specifieke ST2000DM008-retailerpagina en toont 2 TB. De technische gegevens komen uitsluitend uit de primaire Seagate-datasheet.; NIET gebruiken: Coolblue-foto /products/1547259 toont op het etiket ST2000DM006, niet ST2000DM008. De geopende-drivefoto /products/603418 is ook niet geschikt voor normale assemblage.; Afbeelding bij het expliciete Coolblue-product ST2000DM008. Voorkant toont 2 TB; exact ST-model is niet zichtbaar op deze vooraanzichtfoto."
+    },
+    {
+      "id": "cool-ak400",
+      "model": "DeepCool AK400",
+      "sku": "R-AK400-BKNNMN-G-1",
+      "specificaties": [
+        "https://global.deepcool.com/products/Cooling/cpuaircoolers/AK400-Performance-CPU-Cooler-1851-1700-AM5/2024/15222.shtml"
+      ],
+      "foto": "https://cdn.deepcool.com/public/ProductFile/DEEPCOOL/Cooling/CPUAirCoolers/AK400/Overview/01.png?auto=format,compress&q=90",
+      "bestand": "assets/producten/deepcool-ak400.png",
+      "toelichting": "Voor het hoofdvenster kan socketlijst worden ingekort tot AM4/AM5/LGA1700; volledige lijst in bron. Deze AK400 heeft vooraf aangebrachte pasta."
+    },
+    {
+      "id": "cool-nh-l9a-am4",
+      "model": "Noctua NH-L9a-AM4",
+      "sku": "NH-L9a-AM4",
+      "specificaties": [
+        "https://www.noctua.at/en/products/nh-l9a-am4/specifications"
+      ],
+      "foto": "https://cdn.noctua.at/media/nh_l9a_am4_1-1.jpg",
+      "bestand": "assets/producten/noctua-nh-l9a-am4.jpg",
+      "toelichting": "Originele scherpe JPG met witte achtergrond; geen alpha. Read-only non-white bbox bij drempel230: [283,254,4177,2601]. NSPR61 is geen wattage/TDP. Geen AM5-montage inbegrepen; daarvoor bestaan aparte kits."
+    },
+    {
+      "id": "cool-alpine12",
+      "model": "ARCTIC Alpine 12",
+      "sku": "ACALP00027A",
+      "specificaties": [
+        "https://www.arctic.de/en/Alpine-12/ACALP00027A"
+      ],
+      "foto": "https://www.arctic.de/media/51/4e/a4/1583492770/Alpine_12_G00.png",
+      "bestand": "assets/producten/arctic-alpine12.png",
+      "toelichting": "Huidige pagina noemt MX-4 vooraf aangebracht; oud 2021-datasheet noemt MX-2. Gebruik de robuuste omschrijving vooraf aangebracht, zonder exacte pastaformule. 78 mm op de webpagina is de dooshoogte, niet de koelerhoogte."
+    },
+    {
+      "id": "psu-a550bn",
+      "model": "MSI MAG A550BN",
+      "sku": "MAG A550BN",
+      "specificaties": [
+        "https://www.msi.com/Power-Supply/MAG-A550BN/Specification"
+      ],
+      "foto": "https://storage-asset.msi.com/global/picture/product/product_16264026911b468295cf2cd594cc57b1ceb5ab5d63.webp",
+      "bestand": "assets/producten/msi-mag-a550bn.webp",
+      "toelichting": "Download is een losse, transparante productfoto zonder verpakking."
+    },
+    {
+      "id": "psu-rm750e",
+      "model": "Corsair RM750e",
+      "sku": "CP-9020262-EU",
+      "specificaties": [
+        "https://www.corsair.com/ww/en/p/psu/cp-9020262-eu/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-cp-9020262-eu"
+      ],
+      "foto": "https://assets.corsair.com/image/upload/c_pad,q_85,h_1100,w_1100,f_auto/v1680126577/products/Power-Supply-Units/base-rme-series-2023-psu-config/Gallery/750W/RM750e_01.webp",
+      "bestand": "assets/producten/corsair-rm750e.webp",
+      "toelichting": "De Corsair-pagina van deze 2023-SKU toont inmiddels nieuwere ATX3.1/12V-2x6-marketing; vermijd een onbeperkte claim over generatie/cabeltype voor alle bestaande exemplaren. De stabiele maat/wattage/PCIe6+2/SATA-gegevens zijn gecontroleerd. De foto is van fabrikant en dezelfde SKU."
+    },
+    {
+      "id": "psu-sf750",
+      "model": "Corsair SF750",
+      "sku": "CP-9020284-EU (2024)",
+      "specificaties": [
+        "https://www.corsair.com/eu/en/p/psu/cp-9020284-eu/sf-series-sf750-fully-modular-80-plus-platinum-sfx-power-supply-eu-cp-9020284-eu",
+        "https://www.corsair.com/eu/cs/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/"
+      ],
+      "foto": "https://assets.corsair.com/image/upload/c_pad,q_85,h_1100,w_1100,f_auto/products/Power-Supply-Units/sf-platinum-series/Gallery/750/CP-9020284_01.webp",
+      "bestand": "assets/producten/corsair-sf750.webp",
+      "toelichting": "Verwar niet met SF750 CP-9020186 uit2018. Dit is de echte SFX-uitvoering uit2024, geen SFX-L."
+    },
+    {
+      "id": "paste-mx4",
+      "model": "ARCTIC MX-4",
+      "sku": "ACTCP00002B",
+      "specificaties": [
+        "https://www.arctic.de/en/MX-4/ACTCP00002B"
+      ],
+      "foto": "https://www.arctic.de/media/3b/c0/07/1787035045/MX-4_4g_G01.png",
+      "bestand": "assets/producten/arctic-mx4-4g-side.png",
+      "toelichting": "ACTCP00001B is de20g-variant. Gebruik voor4g ACTCP00002B. Ook arctic-mx4-4g.png is een originele4g-foto (schuin); gekozen sidefoto is rustiger."
+    },
+    {
+      "id": "paste-mx6",
+      "model": "ARCTIC MX-6",
+      "sku": "ACTCP00080A",
+      "specificaties": [
+        "https://www.arctic.de/en/MX-6/ACTCP00080A"
+      ],
+      "foto": "https://www.arctic.de/media/12/48/ff/1764666178/MX-6_4g_New_Formula_G01.png",
+      "bestand": "assets/producten/arctic-mx6-4g.png",
+      "toelichting": "Dit is de4g-variant zonder MX-Cleaner-bundel. Productfoto zonder awardbadges gekozen. Geen ongecontroleerde W/mK-score gebruiken; fabrikant publiceert die niet eenduidig."
+    },
+    {
+      "id": "paste-kryonaut",
+      "model": "Thermal Grizzly Kryonaut",
+      "sku": "TG-K-001-RS",
+      "specificaties": [
+        "https://www.thermal-grizzly.com/en/kryonaut/s-tg-k-001-rs"
+      ],
+      "foto": "https://www.thermal-grizzly.com/media/81/b8/1a/1763537943/888735-product.webp?ts=1790941491",
+      "bestand": "assets/producten/kryonaut-1g.webp",
+      "toelichting": "De1g-variant heeft MPN TG-K-001-RS. De alternatieve kryonaut-1g-content.webp toont de volledige1g-set inclusief verpakking/spatel, als die foto liever wordt gebruikt."
+    },
+    {
+      "id": "gpu-dual-rtx4060",
+      "model": "ASUS Dual RTX 4060 OC",
+      "sku": "DUAL-RTX4060-O8G",
+      "specificaties": [
+        "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx4060-o8g/techspec/"
+      ],
+      "foto": "https://dlcdnwebimgs.asus.com/gain/5115cf8f-23b5-4e3c-a147-561a4764bfa3/w800",
+      "bestand": "assets/producten/asus-dual-rtx4060.png",
+      "toelichting": "Fabrikantsfoto ongewijzigd; uitsnede via CSS verwijdert lege marge/losse marketingbadge. PSU-advies is het advies van ASUS voor een compleet systeem, niet het verbruik van alleen deze kaart."
+    },
+    {
+      "id": "gpu-tuf-rx7800xt",
+      "model": "ASUS TUF RX 7800 XT OC",
+      "sku": "TUF-RX7800XT-O16G-GAMING",
+      "specificaties": [
+        "https://www.asus.com/motherboards-components/graphics-cards/tuf-gaming/tuf-rx7800xt-o16g-gaming/techspec/"
+      ],
+      "foto": "https://dlcdnwebimgs.asus.com/gain/1528f5b3-156a-49b2-96b7-055ae9c1575d/w800",
+      "bestand": "assets/producten/asus-tuf-rx7800xt.png",
+      "toelichting": "Fabrikantsfoto ongewijzigd; uitsnede via CSS verwijdert lege marge/losse marketingbadge. PSU-advies is het advies van ASUS voor een compleet systeem, niet het verbruik van alleen deze kaart."
+    },
+    {
+      "id": "gpu-asus-gt1030",
+      "model": "ASUS GeForce GT 1030",
+      "sku": "GT1030-SL-2G-BRK",
+      "specificaties": [
+        "https://www.asus.com/motherboards-components/graphics-cards/asus/gt1030-sl-2g-brk/techspec/"
+      ],
+      "foto": "https://www.asus.com/media/global/gallery/dA9ArNrI0GjBlgk8_setting_xxx_0_90_end_800.png",
+      "bestand": "assets/producten/asus-gt1030-gallery.png",
+      "toelichting": "Fabrikantsfoto ongewijzigd; uitsnede via CSS verwijdert lege marge/losse marketingbadge. PSU-advies is het advies van ASUS voor een compleet systeem, niet het verbruik van alleen deze kaart."
+    },
+    {
+      "id": "mb-am5",
+      "model": "ASUS PRIME B650-PLUS",
+      "specificaties": [
+        "https://www.asus.com/nl/motherboards-components/motherboards/prime/prime-b650-plus/techspec/"
+      ],
+      "bestand": "assets/moederborden/asus-prime-b650-plus.webp",
+      "toelichting": "Zie ook het bijbehorende bestaande BRONNEN-bestand."
+    },
+    {
+      "id": "mb-intel",
+      "model": "ASUS PRIME B660M-K D4",
+      "specificaties": [
+        "https://www.asus.com/nl/motherboards-components/motherboards/prime/prime-b660m-k-d4/techspec/"
+      ],
+      "bestand": "assets/moederborden/asus-prime-b660m-k-d4.webp",
+      "toelichting": "Zie ook het bijbehorende bestaande BRONNEN-bestand."
+    },
+    {
+      "id": "mb-am4",
+      "model": "MSI B550M PRO-VDH WIFI",
+      "specificaties": [
+        "https://www.msi.com/Motherboard/B550M-PRO-VDH-WIFI/Specification"
+      ],
+      "bestand": "assets/moederborden/msi-b550m-pro-vdh-wifi.webp",
+      "toelichting": "Zie ook het bijbehorende bestaande BRONNEN-bestand."
+    },
+    {
+      "id": "case-atx",
+      "model": "Fractal Pop Air",
+      "specificaties": [
+        "https://www.fractal-design.com/products/cases/pop-series/pop-air/pop-air-black-solid/"
+      ],
+      "bestand": "assets/behuizingen/fractal-pop-air.jpg",
+      "toelichting": "Zie ook het bijbehorende bestaande BRONNEN-bestand."
+    },
+    {
+      "id": "case-matx",
+      "model": "ASUS Prime AP201",
+      "specificaties": [
+        "https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/"
+      ],
+      "bestand": "assets/behuizingen/asus-prime-ap201.png",
+      "toelichting": "Zie ook het bijbehorende bestaande BRONNEN-bestand."
+    },
+    {
+      "id": "case-itx",
+      "model": "Fractal Terra Jade",
+      "specificaties": [
+        "https://www.fractal-design.com/products/cases/terra-series/terra/terra-jade/"
+      ],
+      "bestand": "assets/behuizingen/fractal-terra-jade.jpg",
+      "toelichting": "Zie ook het bijbehorende bestaande BRONNEN-bestand."
+    }
+  ]
+}

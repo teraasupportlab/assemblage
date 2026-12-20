@@ -13,53 +13,7 @@
   const photoSources = embeddedPhotos ? JSON.parse(embeddedPhotos.textContent) : {};
   if (embeddedPhotos) embeddedPhotos.remove();
 
-  const categories = [
-    { id: 'moederbord', name: 'Moederbord', parts: [
-      { id: 'mb-am5', name: 'ASUS PRIME B650-PLUS', subtitle: 'AM5 · ATX · DDR5', image: 'assets/moederborden/asus-prime-b650-plus.webp', widthMm: 244, heightMm: 305, photo: {width:800,height:800,pcb:[125,49,568,710]}, specs: [['Socket', 'AM5'], ['Geheugen', 'DDR5 · 4 DIMM-slots'], ['Formaat', 'ATX · 305 × 244 mm'], ['Opslag', '2 × M.2 NVMe + 4 × SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']], source:'https://www.asus.com/nl/motherboards-components/motherboards/prime/prime-b650-plus/techspec/' },
-      { id: 'mb-intel', name: 'ASUS PRIME B660M-K D4', subtitle: 'LGA 1700 · mATX · DDR4', image: 'assets/moederborden/asus-prime-b660m-k-d4.webp', widthMm: 211, heightMm: 244, photo: {width:800,height:800,pcb:[105,45,617.459,714]}, specs: [['Socket', 'LGA 1700'], ['Geheugen', 'DDR4 · 2 DIMM-slots'], ['Formaat', 'micro-ATX · 244 × 211 mm'], ['Opslag', '2 × M.2 NVMe + 4 × SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']], source:'https://www.asus.com/nl/motherboards-components/motherboards/prime/prime-b660m-k-d4/techspec/' },
-      { id: 'mb-am4', name: 'MSI B550M PRO-VDH WIFI', subtitle: 'AM4 · mATX · DDR4', image: 'assets/moederborden/msi-b550m-pro-vdh-wifi.webp', widthMm: 244, heightMm: 244, photo: {width:1024,height:800,pcb:[212,96,628,628]}, specs: [['Socket', 'AM4'], ['Geheugen', 'DDR4 · 4 DIMM-slots'], ['Formaat', 'micro-ATX · 244 × 244 mm'], ['Opslag', '2 × M.2 NVMe + 4 × SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']], source:'https://www.msi.com/Motherboard/B550M-PRO-VDH-WIFI/Specification' }
-    ] },
-    { id: 'processor', name: 'Processor', parts: [
-      { id: 'cpu-7600', name: 'AMD Ryzen 5 7600', subtitle: 'AM5 · 6 cores', sprite: 3, specs: [['Socket', 'AM5'], ['Cores / threads', '6 / 12'], ['Geheugentype', 'DDR5'], ['Standaard-TDP', '65 W'], ['Ingebouwde GPU', 'AMD Radeon Graphics']], source: 'https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html' },
-      { id: 'cpu-12400', name: 'Intel Core i5-12400', subtitle: 'LGA 1700 · 6 cores', sprite: 4, specs: [['Socket', 'FCLGA 1700'], ['Cores / threads', '6 / 12'], ['Geheugentype', 'DDR4 óf DDR5; hangt af van bord'], ['Basis / max. turbo', '65 W / 117 W'], ['Ingebouwde GPU', 'Intel UHD Graphics 730']], source: 'https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html' },
-      { id: 'cpu-5600', name: 'AMD Ryzen 5 5600', subtitle: 'AM4 · 6 cores', sprite: 5, specs: [['Socket', 'AM4'], ['Cores / threads', '6 / 12'], ['Geheugentype', 'DDR4'], ['Standaard-TDP', '65 W'], ['Ingebouwde GPU', 'Geen; aparte videokaart nodig']], source: 'https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html' }
-    ] },
-    { id: 'geheugen', name: 'Werkgeheugen', parts: [
-      { id: 'ram-ddr5', name: 'DDR5 · 16 GB', subtitle: '2 × 8 GB · DIMM', sprite: 6, specs: [['Generatie', 'DDR5'], ['Formaat', 'DIMM · desktop'], ['Capaciteit', '16 GB · 2 × 8 GB'], ['Snelheid', '5200 MT/s'], ['Contacten', '288 pins · DDR5-uitsparing']] },
-      { id: 'ram-ddr4', name: 'DDR4 · 16 GB', subtitle: '2 × 8 GB · DIMM', sprite: 6, specs: [['Generatie', 'DDR4'], ['Formaat', 'DIMM · desktop'], ['Capaciteit', '16 GB · 2 × 8 GB'], ['Snelheid', '3200 MT/s'], ['Contacten', '288 pins · DDR4-uitsparing']] },
-      { id: 'ram-sodimm', name: 'DDR4 · 16 GB', subtitle: '1 × 16 GB · SO-DIMM', sprite: 7, specs: [['Generatie', 'DDR4'], ['Formaat', 'SO-DIMM · laptop / mini-pc'], ['Capaciteit', '16 GB · 1 × 16 GB'], ['Snelheid', '3200 MT/s'], ['Contacten', '260 pins']] }
-    ] },
-    { id: 'koeling', name: 'Koeling', parts: [
-      { id: 'cool-universal', name: 'Towerkoeler 120', subtitle: 'AM4 · AM5 · LGA 1700', sprite: 8, specs: [['Montagebeugels', 'AM4 / AM5 / LGA 1700'], ['Hoogte', '155 mm'], ['Ventilator', '120 mm · 4-pins PWM'], ['Aansluiting', 'CPU_FAN op moederbord'], ['Koelpasta', 'Los aanbrengen']] },
-      { id: 'cool-am4', name: 'Compacte AM4-koeler', subtitle: 'Alleen AM4 · 54 mm', sprite: 8, specs: [['Montagebeugel', 'AM4'], ['Hoogte', '54 mm'], ['Ventilator', '92 mm · 4-pins PWM'], ['Aansluiting', 'CPU_FAN op moederbord'], ['Koelpasta', 'Vooraf aangebracht']] },
-      { id: 'cool-legacy', name: 'Low-profile Intel', subtitle: 'LGA 115x / 1200', sprite: 8, specs: [['Montagebeugels', 'LGA 115x / LGA 1200'], ['Hoogte', '47 mm'], ['Ventilator', '92 mm · 4-pins PWM'], ['Aansluiting', 'CPU_FAN op moederbord'], ['Koelpasta', 'Los aanbrengen']] }
-    ] },
-    { id: 'opslag', name: 'Opslag', parts: [
-      { id: 'ssd-nvme', name: 'NVMe SSD · 1 TB', subtitle: 'M.2 2280 · PCIe 4.0', sprite: 10, specs: [['Capaciteit', '1 TB'], ['Formaat', 'M.2 2280'], ['Interface', 'NVMe · PCIe 4.0 ×4'], ['Aansluiting', 'M.2 Key M op moederbord'], ['Voeding', 'Via M.2-slot']] },
-      { id: 'ssd-sata', name: 'SATA SSD · 500 GB', subtitle: '2,5 inch · SATA', sprite: 13, specs: [['Capaciteit', '500 GB'], ['Formaat', '2,5 inch'], ['Interface', 'SATA 6 Gbit/s'], ['Datakabel', 'SATA naar moederbord'], ['Voeding', 'SATA-voedingsstekker']] },
-      { id: 'hdd-sata', name: 'Harde schijf · 2 TB', subtitle: '3,5 inch · SATA', sprite: 12, specs: [['Capaciteit', '2 TB'], ['Formaat', '3,5 inch'], ['Interface', 'SATA 6 Gbit/s'], ['Datakabel', 'SATA naar moederbord'], ['Voeding', 'SATA-voedingsstekker']] }
-    ] },
-    { id: 'voeding', name: 'Voeding', parts: [
-      { id: 'psu-550', name: 'ATX · 550 W', subtitle: '24-pins + CPU 4+4', sprite: 9, specs: [['Formaat', 'ATX'], ['Vermogen', '550 W'], ['Moederbord', '24-pins ATX'], ['Processor', '4+4-pins EPS'], ['Overige stekkers', '1 × PCIe 6+2; 4 × SATA']] },
-      { id: 'psu-750', name: 'ATX · 750 W', subtitle: 'Modulair · PCIe 2 × 8', sprite: 9, specs: [['Formaat', 'ATX'], ['Vermogen', '750 W'], ['Moederbord', '24-pins ATX'], ['Processor', '4+4-pins EPS'], ['Overige stekkers', '2 × PCIe 6+2; 6 × SATA']] },
-      { id: 'psu-sfx', name: 'SFX · 450 W', subtitle: 'Compact · 125 × 100 mm', sprite: 9, specs: [['Formaat', 'SFX · compact'], ['Vermogen', '450 W'], ['Moederbord', '24-pins ATX'], ['Processor', '4+4-pins EPS'], ['Montage', 'ATX-kast: adapter nodig']] }
-    ] },
-    { id: 'videokaart', name: 'Videokaart', parts: [
-      { id: 'gpu-8', name: 'Videokaart · 8 GB', subtitle: '240 mm · 1 × 8-pins', sprite: 11, specs: [['Aansluiting', 'PCIe ×16'], ['Videogeheugen', '8 GB'], ['Lengte', '240 mm · 2 slots'], ['Extra voeding', '1 × 8-pins PCIe'], ['Vermogen kaart', '160 W']] },
-      { id: 'gpu-16', name: 'Videokaart · 16 GB', subtitle: '310 mm · 2 × 8-pins', sprite: 11, specs: [['Aansluiting', 'PCIe ×16'], ['Videogeheugen', '16 GB'], ['Lengte', '310 mm · 2,5 slots'], ['Extra voeding', '2 × 8-pins PCIe'], ['Vermogen kaart', '250 W']] },
-      { id: 'gpu-4', name: 'Videokaart · 4 GB', subtitle: '170 mm · zonder kabel', sprite: 11, specs: [['Aansluiting', 'PCIe ×16'], ['Videogeheugen', '4 GB'], ['Lengte', '170 mm · 2 slots'], ['Extra voeding', 'Niet nodig'], ['Vermogen kaart', '75 W · via PCIe-slot']] }
-    ] },
-    { id: 'koelpasta', name: 'Koelpasta', parts: [
-      { id: 'paste-2', name: 'Koelpasta · 2 gram', subtitle: 'Spuit · niet geleidend', sprite: 14, specs: [['Verpakking', 'Doseerspuit · 2 gram'], ['Elektrisch', 'Niet geleidend'], ['Gebruik', 'Tussen CPU en koeler'], ['Vooraf aangebracht?', 'Dan geen extra laag toevoegen'], ['Voorbereiding', 'Oude pasta eerst verwijderen']] },
-      { id: 'paste-4', name: 'Koelpasta · 4 gram', subtitle: 'Spuit · niet geleidend', sprite: 14, specs: [['Verpakking', 'Doseerspuit · 4 gram'], ['Elektrisch', 'Niet geleidend'], ['Gebruik', 'Tussen CPU en koeler'], ['Vooraf aangebracht?', 'Dan geen extra laag toevoegen'], ['Voorbereiding', 'Oude pasta eerst verwijderen']] },
-      { id: 'paste-8', name: 'Koelpasta · 8 gram', subtitle: 'Spuit · niet geleidend', sprite: 14, specs: [['Verpakking', 'Doseerspuit · 8 gram'], ['Elektrisch', 'Niet geleidend'], ['Gebruik', 'Tussen CPU en koeler'], ['Vooraf aangebracht?', 'Dan geen extra laag toevoegen'], ['Voorbereiding', 'Oude pasta eerst verwijderen']] }
-    ] },
-    { id: 'behuizing', name: 'Behuizing', parts: [
-      { id: 'case-atx', name: 'Fractal Pop Air', subtitle: 'ATX tower · zwart', image: 'assets/behuizingen/fractal-pop-air.jpg', kind: 'case', widthMm: 215, heightMm: 454, depthMm: 473.5, photo: {width:2560,height:2560,bounds:[437,240,1686,2083],clip:'polygon(17.2% 23.4%,53.1% 9.4%,81.9% 14.6%,81.9% 72.1%,82.9% 72.1%,82.9% 76.2%,81.9% 76.2%,81.9% 88.4%,80.2% 89.2%,78.8% 86.9%,57.2% 88.6%,55.5% 90.6%,48.3% 89.9%,48.2% 88.1%,24.1% 85.4%,22.5% 83.4%,22% 85.2%,17.6% 85%,17.2% 83%)'}, specs: [['Moederbord', 'ATX / micro-ATX / Mini-ITX'], ['Voedingsformaat', 'ATX · maximaal 170 mm lang'], ['Buitenmaat B×H×D', '215 × 454 × 473,5 mm'], ['Max. koelerhoogte', '170 mm'], ['Max. videokaart', '405 mm · met frontventilator']], source: 'https://www.fractal-design.com/products/cases/pop-series/pop-air/pop-air-black-solid/' },
-      { id: 'case-matx', name: 'ASUS Prime AP201', subtitle: 'micro-ATX · witte mesh', image: 'assets/behuizingen/asus-prime-ap201.png', kind: 'case', widthMm: 205, heightMm: 350, depthMm: 460, photo: {width:1000,height:1000,bounds:[108,52,778,917]}, specs: [['Moederbord', 'micro-ATX / Mini-ITX'], ['Voedingsformaat', 'ATX · 140–180 mm lang'], ['Buitenmaat B×H×D', '205 × 350 × 460 mm'], ['Max. koelerhoogte', '170 mm'], ['Max. videokaart', '338 mm']], source: 'https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/' },
-      { id: 'case-itx', name: 'Fractal Terra Jade', subtitle: 'Mini-ITX · SFX / SFX-L', image: 'assets/behuizingen/fractal-terra-jade.jpg', kind: 'case', widthMm: 153, heightMm: 218, depthMm: 343, photo: {width:2560,height:2560,bounds:[295,445,1973,1667],clip:'polygon(11.6% 30%,12.1% 29.7%,55.4% 17.4%,87.5% 21.8%,88.2% 22%,88.5% 22.8%,88.5% 66.3%,88.2% 66.6%,88.5% 67.1%,88.5% 80.2%,88.2% 80.8%,55.7% 82.4%,48.4% 81.8%,47.5% 81%,45% 76.8%,18.9% 73.7%,16.4% 77.5%,16% 78%,12.4% 77.6%,11.6% 77%)'}, specs: [['Moederbord', 'Alleen Mini-ITX'], ['Voedingsformaat', 'SFX / SFX-L · max. 130 mm'], ['Buitenmaat B×H×D', '153 × 218 × 343 mm'], ['Max. koelerhoogte', '48–77 mm (zie GPU)'], ['Max. videokaart', '322 mm; koeler bepaalt dikte']], source: 'https://www.fractal-design.com/products/cases/terra-series/terra/terra-jade/' }
-    ] }
-  ];
+  const categories = window.assemblageCatalogus;
 
   const $ = id => document.getElementById(id);
   const app = $('app');
@@ -86,6 +40,7 @@
   }
   function partArt(part) {
     if (!part.image) return sprite(part.sprite);
+    if (part.kind === 'product') return productArt(part);
     const art = document.createElement('span');
     const isCase = part.kind === 'case';
     art.className = isCase ? 'part-art case-art' : 'part-art photo-art';
@@ -107,6 +62,28 @@
     image.style.height = `${100 * part.photo.height / height}%`;
     image.style.left = `${-100 * x / width}%`;
     image.style.top = `${-100 * y / height}%`;
+    body.append(image); art.append(body);
+    return art;
+  }
+  function productArt(part) {
+    const art = document.createElement('span');
+    art.className = 'part-art product-art';
+    art.dataset.photoId = part.id;
+    art.setAttribute('aria-hidden', 'true');
+    const body = document.createElement('span'); body.className = 'product-body';
+    const [x,y,width,height] = part.photo.bounds;
+    const maximum = Math.max(width,height);
+    const scale = part.visualScale || 1;
+    body.style.width = `calc(var(--product-size) * ${scale * width / maximum})`;
+    body.style.height = `calc(var(--product-size) * ${scale * height / maximum})`;
+    const image = document.createElement('img');
+    image.src = photoSources[part.image] || part.image;
+    image.alt = ''; image.draggable = false;
+    image.style.width = `${100 * part.photo.width / width}%`;
+    image.style.height = `${100 * part.photo.height / height}%`;
+    image.style.left = `${-100 * x / width}%`;
+    image.style.top = `${-100 * y / height}%`;
+    if (part.photo.clip) image.style.clipPath = part.photo.clip;
     body.append(image); art.append(body);
     return art;
   }
@@ -153,7 +130,7 @@
     $('close-specs').hidden = !pinned;
     const art = partArt(part); art.id = 'spec-art'; $('spec-art').replaceWith(art);
     $('spec-model').textContent = part.name;
-    $('spec-category').textContent = category.name;
+    $('spec-category').textContent = category.name + (part.sku ? ` · ${part.sku}` : '');
     $('spec-rows').replaceChildren();
     part.specs.forEach(([label, value]) => {
       const dt = document.createElement('dt'); dt.textContent = label;
@@ -173,11 +150,11 @@
     $('category-name').textContent = category.name;
     $('category-name').style.fontSize = category.name.length > 11 ? '26px' : '30px';
     $('category-count').textContent = `${state.category + 1} / ${categories.length}`;
-    const hasPhotoComparison = category.id === 'moederbord' || category.id === 'behuizing';
-    $('open-board-view').hidden = !hasPhotoComparison;
-    $('open-board-view').textContent = category.id === 'behuizing' ? 'Vergelijk' : 'Op schaal';
-    $('open-board-view').setAttribute('aria-label', category.id === 'behuizing' ? 'Behuizingen groter vergelijken' : 'Moederborden groter op dezelfde schaal bekijken');
-    $('examples-label').hidden = hasPhotoComparison;
+    const isBoard = category.id === 'moederbord';
+    $('open-board-view').hidden = false;
+    $('open-board-view').textContent = isBoard ? 'Op schaal' : 'Vergelijk';
+    $('open-board-view').setAttribute('aria-label', isBoard ? 'Moederborden groter op dezelfde schaal bekijken' : `${category.name} groter vergelijken`);
+    $('examples-label').hidden = true;
     $('examples').replaceChildren();
     category.parts.forEach(part => {
       const card = document.createElement('article');
@@ -349,12 +326,16 @@
   function openBoardView() {
     const category = categories[state.category];
     const isCase = category.id === 'behuizing';
+    const isBoard = category.id === 'moederbord';
+    const isProduct = !isCase && !isBoard;
     $('board-dialog').classList.toggle('case-comparison-modal', isCase);
-    $('board-view-title').textContent = isCase ? 'Drie verschillende behuizingen' : 'Moederborden op dezelfde schaal';
+    $('board-dialog').classList.toggle('product-comparison-modal', isProduct);
+    $('board-view-title').textContent = isCase ? 'Drie verschillende behuizingen' : isBoard ? 'Moederborden op dezelfde schaal' : `${category.name} vergelijken`;
     $('board-dialog').querySelector('.small-button').setAttribute('aria-label', 'Vergelijking sluiten');
     $('board-dialog').querySelector('.board-scale-note').textContent = isCase
       ? 'Buitenmaten: breedte × hoogte × diepte. De hoogteverhouding volgt de werkelijke afmetingen; de foto’s zijn in perspectief.'
-      : 'Breedte × hoogte van de printplaat. Alle drie zijn even sterk verkleind.';
+      : isBoard ? 'Breedte × hoogte van de printplaat. Alle drie zijn even sterk verkleind.'
+      : 'Echte productfoto’s. Bekijk de afmetingen en aansluitingen bij de specificaties; de foto’s kunnen een ander perspectief hebben.';
     $('board-comparison').replaceChildren();
     for (const part of category.parts) {
       const figure = document.createElement('figure'); figure.className = 'board-figure';
@@ -364,7 +345,7 @@
       const name = document.createElement('h3'); name.textContent = part.name;
       const type = document.createElement('p'); type.className = 'board-type'; type.textContent = part.subtitle;
       const size = document.createElement('p'); size.className = 'board-mm';
-      size.textContent = isCase ? `${part.widthMm} × ${part.heightMm} × ${String(part.depthMm).replace('.', ',')} mm` : `${part.widthMm} × ${part.heightMm} mm`;
+      size.textContent = isCase ? `${part.widthMm} × ${part.heightMm} × ${String(part.depthMm).replace('.', ',')} mm` : isBoard ? `${part.widthMm} × ${part.heightMm} mm` : (part.displayDimensions || part.sku || '');
       caption.append(name,type,size);figure.append(stage,caption);$('board-comparison').append(figure);
     }
     openDialog($('board-dialog'));
@@ -392,6 +373,7 @@
     const lines = ['PC ASSEMBLAGE — TER AA ICT', 'Mijn onderdelenkeuze', '', 'Naam leerling: ________________________', 'Klas: _________________________________', 'Datum: ' + new Date().toLocaleDateString('nl-NL'), '', ''];
     for (const { category, part } of selectedEntries()) {
       lines.push(category.name.toUpperCase(), part.name);
+      if (part.sku) lines.push('Model: ' + part.sku);
       for (const [label, value] of part.specs) lines.push(`  ${label}: ${value}`);
       if (part.source) lines.push('  Fabrikant: ' + part.source);
       lines.push('');

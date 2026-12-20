@@ -43,6 +43,6 @@ Ryzen 5 5600: AM4 / DDR4, aparte videokaart nodig.
 https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html
 Het aangeboden MSI B550M-bord ondersteunt Ryzen 5000; controleer bij echte hardware ook de CPU-supportlijst en benodigde BIOS-versie.
 https://www.msi.com/Motherboard/B550M-PRO-VDH-WIFI/Specification
-Videokaarten: de drie kaartkeuzes zijn generieke oefenmodellen, zonder verifieerbaar fabrikantmodel. Alleen de opgegeven lengte, slotruimte, voedingstekkers en vermogensgegevens kunnen in de oefening worden vergeleken. Volledige praktijkgeschiktheid is hiermee niet vastgesteld.
+Videokaarten: ASUS Dual RTX 4060 OC, ASUS TUF RX 7800 XT OC en ASUS GT1030-SL-2G-BRK zijn nu echte modellen met eigen foto’s, afmetingen, voedingstekkers en fabrikantadvies voor de PSU. Zie BRONNEN-onderdelen.json. Een passende lengte alleen bevestigt geen volledige compatibiliteit; controleer ook kaarthoogte, dikte, koeling, moederbord en voeding.
 
 Foto’s: Fractal Design en ASUS. Merknamen en productnamen behoren bij hun respectieve eigenaren.

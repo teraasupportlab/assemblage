@@ -1,73 +1,64 @@
-PC ASSEMBLAGE — TER AA ICT
+PC ASSEMBLAGE / assemblAAge - TER AA ICT
 
-Dit pakket bevat de werkende HTML-versie van de roestige onderdelenkiezer.
+De roestige onderdelenkiezer bevat 27 echte modellen: 9 categorieën met elk 3 keuzes. Alle keuzes hebben een eigen echte productfoto, een modelnummer en een fabrikantlink naar de specificaties.
 
 GEBRUIK
-Open index.html in Chrome, Edge of Firefox. De bestanden werken lokaal en op GitHub Pages.
-Bewaar index.html, style.css, app.js en de map assets bij elkaar.
+Open index.html in Chrome, Edge of Firefox, of plaats de bestanden op GitHub Pages.
+Bewaar index.html, style.css, app.js, catalogus.js en de map assets bij elkaar.
+De werkbank is 1000 x 500 pixels, zonder schuifbalken, en schaalt als geheel mee met het venster.
 
 BEDIENING
-- Bij het openen verwelkomt hAArald je op het introscherm. Klik op Start de werkbank.
-- Via Hulp > Intro met hAArald kun je hem opnieuw bekijken.
-- Driehoek links/rechts: wissel van onderdeel.
-- Pijl onder de onderdeelnaam: schuif de voorbeelden open of dicht.
-- Na het kiezen schuiven de voorbeelden automatisch omhoog dicht.
-- De pijl blijft beschikbaar om de voorbeelden opnieuw te openen.
-- De werkbank is leeg totdat een behuizing is gekozen. Verwijder je de behuizing, dan verdwijnt de kast ook van de werkbank.
+- hAArald verwelkomt je. Met Start de werkbank begin je; via Hulp kun je de intro opnieuw bekijken.
+- Links/rechts naast de onderdeelnaam: categorie wisselen.
+- Pijl onder de naam: de drie voorbeelden langzaam open of dicht schuiven.
 - Muis boven een voorbeeld: specificaties op de halftransparante ijzeren plaat.
-- Klik op i: zet de plaat vast (ook voor aanraakschermen).
-- Klik op een voorbeeld: bewaar dat onderdeel in de koker rechts.
-- Een andere keuze in dezelfde categorie vervangt het vorige onderdeel.
-- Gebruik de driehoeken onderaan de koker om door de inhoud te bladeren.
-- Met x verwijder je een onderdeel.
-- Bouwlijst: bekijk alle keuzes en download ze als tekstbestand voor je portfolio.
+- i: de specificaties vastzetten, ook geschikt voor een aanraakscherm.
+- Fabrikantspecificaties: volledige productpagina of datasheet openen.
+- Vergelijk: de drie echte productfoto’s groter bekijken. Bij moederborden heet deze knop Op schaal.
+- Klik op een product: bewaren in de koker; de voorbeelden schuiven omhoog dicht.
+- Een ander product uit dezelfde categorie vervangt je vorige keuze.
+- x verwijdert een keuze. Onder de koker blader je door je onderdelen.
+- De gekozen kast verschijnt als hetzelfde model op de werkbank. Bij verwijderen verdwijnt hij weer.
+- Bouwlijst: alle keuzes bekijken of als tekst voor het portfolio downloaden, inclusief SKU, specificaties en bron.
+- Toetsen: links/rechts = categorie; omlaag = voorbeelden; Tab en Enter = kiezen; Esc = sluiten.
 
-OPZET
-De werkbank past als geheel in een venster van 1000 x 500 pixels en schaalt mee met het beschikbare venster. De pagina heeft geen schuifbalken.
-Grenze Gotisch wordt overal in de interface gebruikt: middeleeuwse details met duidelijke lettervormen, gewone teksten in normaal gewicht en sterkere koppen.
-Dit is de onderdelenkiezer. De onderdelen worden nog niet fysiek in de pc gemonteerd. Er is geen automatische compatibiliteitsbeoordeling.
-De catalogus bevat 9 categorieën met elk 3 keuzes. De drie moederborden en de drie processoren gebruiken echte productnamen en gecontroleerde fabrikantspecificaties. De moederborden en behuizingen hebben ieder een eigen echte productfoto. De gekozen kast verschijnt als hetzelfde model op de werkbank. De overige onderdelen zijn oefenmodellen met illustratieve afbeeldingen.
-De overige keuzes worden in deze browser op dit apparaat bewaard, zolang browseropslag beschikbaar is. De behuizing kies je bij iedere start opnieuw, zodat de werkbank altijd zonder kast begint.
+CATALOGUS
+Moederbord: ASUS PRIME B650-PLUS, ASUS PRIME B660M-K D4, MSI B550M PRO-VDH WIFI.
+Processor: AMD Ryzen 5 7600, Intel Core i5-12400, AMD Ryzen 5 5600.
+Werkgeheugen: Kingston FURY Beast DDR5 (2x8GB), Corsair Vengeance LPX rood DDR4 (2x8GB), Kingston ValueRAM DDR4 SO-DIMM (16GB).
+Koeling: DeepCool AK400, Noctua NH-L9a-AM4, ARCTIC Alpine 12.
+Opslag: Samsung 980 PRO 1TB (M.2 NVMe), Samsung 870 EVO 500GB (2,5-inch SATA), Seagate BarraCuda ST2000DM008 2TB (3,5-inch SATA).
+Voeding: MSI MAG A550BN, Corsair RM750e CP-9020262-EU, Corsair SF750 CP-9020284-EU (2024).
+Videokaart: ASUS Dual RTX 4060 OC 8GB, ASUS TUF RX 7800 XT OC 16GB, ASUS GeForce GT 1030 2GB passief.
+Koelpasta: ARCTIC MX-4 4g, ARCTIC MX-6 4g, Thermal Grizzly Kryonaut 1g.
+Behuizing: Fractal Pop Air, ASUS Prime AP201, Fractal Terra Jade.
+
+LEERDOEL EN SPECIFICATIES
+Leerlingen vergelijken zelf socket, geheugengeneratie, vormfactor, aansluitingen, koelerhoogte, kaartafmetingen en voeding. Niet iedere combinatie is geschikt. SO-DIMM past niet in de aangeboden desktopborden; de Alpine 12 gebruikt een oudere Intel-montage; geen van de aangeboden borden is Mini-ITX. De simulator beoordeelt combinaties nog niet automatisch en monteert de onderdelen nog niet fysiek in de pc.
+De Ryzen 5 5600 heeft een aparte videokaart nodig. De andere twee CPU’s hebben geïntegreerde graphics.
+De DDR5-5200- en DDR4-3200-geheugenkits halen hun geteste snelheid via XMP. Hun lagere standaard/SPD-snelheid en spanning staan afzonderlijk bij de specs. Controleer bij echte hardware ook de CPU-supportlijst, BIOS-versie en geheugen-QVL.
+Bij de AK400 en Alpine 12 is pasta al aangebracht. Bij de Noctua wordt NT-H1 los meegeleverd. Voeg geen extra laag toe als er al pasta is aangebracht.
+Een PSU-advies bij een videokaart gaat over het complete systeem, niet over het verbruik van alleen die kaart.
+De Corsair SF750 is de SFX-uitvoering uit 2024, niet de oudere gelijknamige versie. Gebruik de bij het specifieke PSU-model horende modulaire kabels.
+
+FOTO’S EN AFMETINGEN
+De originele productfoto’s zijn lokaal opgenomen; de app heeft geen externe afbeeldingsserver nodig. De CPU-foto’s tonen de echte modelopdruk. Sommige fabrikantsfoto’s zijn seriefoto’s; bij de Kingston-kit toont de foto één van de twee modules. Fotoherkomst en eventuele bijzonderheden staan in BRONNEN-onderdelen.json.
+CSS compenseert lege fotomarges en houdt de oorspronkelijke beeldverhouding intact. De losse foto’s blijven in hun eigen perspectief. Bij moederborden wordt de printplaat op dezelfde schaal getoond; bij kasten volgt de hoogteverhouding de echte buitenmaten. Andere foto’s geven geen exacte meetbare schermschaal; de echte maten staan in millimeters bij de specs/vergelijking.
+Er zijn geen AI-tekeningen als vervanging voor de productfoto’s gebruikt.
+
+OPSLAG VAN KEUZES
+Geldige keuzes worden bewaard in deze browser, zolang browseropslag beschikbaar is. Bij iedere start kies je de behuizing opnieuw, zodat de werkbank zonder kast begint. Oude generieke oefenkeuzes worden niet automatisch in een ander echt model omgezet.
 
 BESTANDEN
-index.html: structuur
-style.css: de volledige opmaak
-app.js: catalogus en interactie
-assets/werkbank.webp: werkbankachtergrond
-assets/werkbank-leeg.webp: lege werkbank, voordat een behuizing wordt gekozen
-assets/onderdelen.webp: productafbeeldingen (sprite-atlas)
-assets/roest.webp: fotografische roesttextuur
-assets/metaal.svg: alternatieve procedurele metaaltextuur
-assets/plaat.svg: doorzichtige metaalstructuur voor de specificaties
-assets/GrenzeGotisch-Variable.ttf: ingebouwd leesbaar middeleeuws lettertype
-assets/OFL-GrenzeGotisch.txt: licentie van het lettertype
-assets/haarald.png: de oorspronkelijke hAArald met contrastrijke roestverwering
-
-BRONNEN PROCESSOREN (gecontroleerd 2 december 2026)
-AMD Ryzen 5 7600:
-https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html
-Intel Core i5-12400:
-https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html
-AMD Ryzen 5 5600:
-https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html
+index.html: structuur, intro en vensters.
+style.css: de roestige vormgeving en opmaak.
+catalogus.js: de 27 modellen, SKU’s, specificaties en fotoverwijzingen.
+app.js: navigatie, productfoto’s, specificaties, koker, bouwlijst en opslag.
+assets/producten/: de nieuwe afzonderlijke productfoto’s.
+assets/moederborden/ en assets/behuizingen/: bestaande echte productfoto’s.
+assets/haarald.png: de oorspronkelijke robot met roestvlekken en afgebrokkelde randen.
+BRONNEN-onderdelen.json: specificatie- en fotobronnen per model.
+BRONNEN-moederborden.txt en BRONNEN-behuizingen.txt: aanvullende bronnen voor printplaat- en kastafmetingen.
 
 LETTERTYPE
-Grenze Gotisch van The Grenze Gotisch Project Authors, ingebouwd onder de SIL Open Font License.
-Bron: https://github.com/google/fonts/tree/main/ofl/grenzegotisch
-Ontwerp: https://github.com/Omnibus-Type/Grenze
- De lettertypelicentie staat bij de assets.
-
-MOEDERBORDEN OP SCHAAL
-De knop Op schaal bij Moederbord opent drie echte productfoto’s naast elkaar. Hun onderlinge formaat volgt de afmetingen van de fabrikant. De grotere ATX-printplaat en de twee verschillend gevormde micro-ATX-printplaten worden niet tot hetzelfde vierkant uitgerekt.
-Zie BRONNEN-moederborden.txt voor foto- en specificatiebronnen.
-
-BEHUIZINGEN
-Fractal Pop Air (ATX, zwart), ASUS Prime AP201 (micro-ATX, wit) en Fractal Terra Jade (Mini-ITX, groen/hout) hebben verschillende productfoto’s en gecontroleerde buitenmaten. De fotohoogte volgt de fysieke hoogte, zonder de foto uit te rekken. De knop Vergelijk toont de kasten groter. Zie BRONNEN-behuizingen.txt.
-De kast verschijnt uitsluitend na een keuze en verdwijnt weer na verwijderen.
-
-COMPATIBILITEIT
-De drie echte processoren blijven passen bij hun eigen moederbordplatform: Ryzen 5 7600 met AM5/DDR5; Core i5-12400 met LGA1700 (dit B660-bord gebruikt DDR4); Ryzen 5 5600 met AM4/DDR4. Voor de Ryzen 5 5600 is een aparte videokaart nodig.
-De drie videokaarten zijn algemene oefenmodellen. Hun opgegeven lengtes van 170, 240 en 310 mm zijn kleiner dan de lengtecapaciteit van de drie kasten. Dat is geen volledige geschiktheidscontrole: ook kaartdikte, kaarthoogte, voedingstekkers en de complete configuratie tellen mee. De Terra heeft bovendien een afweging tussen koelerhoogte en GPU-dikte. In de huidige catalogus staat geen Mini-ITX-moederbord; die kast is dus een ongeschikte keuze bij de drie aangeboden borden. Studenten moeten zulke verschillen zelf uit de specificaties halen; de simulator beoordeelt combinaties nog niet automatisch.
-
-LETTERTYPE-AANPASSING
-Grenze Gotisch geeft de interface wat meer gotische lettervormen. Gewone teksten blijven normaal (400); de titels en bedieningsknoppen zijn zwaarder. Het lettertype is lokaal ingebouwd en werkt ook zonder internet.
+Almendra wordt lokaal ingebouwd, in regulier en vet, onder de SIL Open Font License. De licentie staat in assets/OFL-Almendra.txt.
