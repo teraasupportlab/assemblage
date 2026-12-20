@@ -24,9 +24,9 @@ BEDIENING
 
 OPZET
 De werkbank past als geheel in een venster van 1000 x 500 pixels en schaalt mee met het beschikbare venster. De pagina heeft geen schuifbalken.
-Grenze wordt overal in de interface gebruikt: middeleeuwse details met duidelijke lettervormen, gewone teksten in normaal gewicht en sterkere koppen.
+Grenze Gotisch wordt overal in de interface gebruikt: middeleeuwse details met duidelijke lettervormen, gewone teksten in normaal gewicht en sterkere koppen.
 Dit is de onderdelenkiezer. De onderdelen worden nog niet fysiek in de pc gemonteerd. Er is geen automatische compatibiliteitsbeoordeling.
-De catalogus bevat 9 categorieën met elk 3 keuzes. De drie moederborden en de drie processoren gebruiken echte productnamen en gecontroleerde fabrikantspecificaties. De moederborden hebben ieder een eigen echte productfoto. De overige onderdelen zijn oefenmodellen met illustratieve afbeeldingen.
+De catalogus bevat 9 categorieën met elk 3 keuzes. De drie moederborden en de drie processoren gebruiken echte productnamen en gecontroleerde fabrikantspecificaties. De moederborden en behuizingen hebben ieder een eigen echte productfoto. De gekozen kast verschijnt als hetzelfde model op de werkbank. De overige onderdelen zijn oefenmodellen met illustratieve afbeeldingen.
 De overige keuzes worden in deze browser op dit apparaat bewaard, zolang browseropslag beschikbaar is. De behuizing kies je bij iedere start opnieuw, zodat de werkbank altijd zonder kast begint.
 
 BESTANDEN
@@ -39,8 +39,8 @@ assets/onderdelen.webp: productafbeeldingen (sprite-atlas)
 assets/roest.webp: fotografische roesttextuur
 assets/metaal.svg: alternatieve procedurele metaaltextuur
 assets/plaat.svg: doorzichtige metaalstructuur voor de specificaties
-assets/Grenze-Variable.ttf: ingebouwd leesbaar middeleeuws lettertype
-assets/OFL-Grenze.txt: licentie van het lettertype
+assets/GrenzeGotisch-Variable.ttf: ingebouwd leesbaar middeleeuws lettertype
+assets/OFL-GrenzeGotisch.txt: licentie van het lettertype
 assets/haarald.png: de oorspronkelijke hAArald met contrastrijke roestverwering
 
 BRONNEN PROCESSOREN (gecontroleerd 2 december 2026)
@@ -52,11 +52,22 @@ AMD Ryzen 5 5600:
 https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html
 
 LETTERTYPE
-Grenze van The Grenze Project Authors, ingebouwd onder de SIL Open Font License.
-Bron: https://github.com/google/fonts/tree/main/ofl/grenze
+Grenze Gotisch van The Grenze Gotisch Project Authors, ingebouwd onder de SIL Open Font License.
+Bron: https://github.com/google/fonts/tree/main/ofl/grenzegotisch
 Ontwerp: https://github.com/Omnibus-Type/Grenze
  De lettertypelicentie staat bij de assets.
 
 MOEDERBORDEN OP SCHAAL
 De knop Op schaal bij Moederbord opent drie echte productfoto’s naast elkaar. Hun onderlinge formaat volgt de afmetingen van de fabrikant. De grotere ATX-printplaat en de twee verschillend gevormde micro-ATX-printplaten worden niet tot hetzelfde vierkant uitgerekt.
 Zie BRONNEN-moederborden.txt voor foto- en specificatiebronnen.
+
+BEHUIZINGEN
+Fractal Pop Air (ATX, zwart), ASUS Prime AP201 (micro-ATX, wit) en Fractal Terra Jade (Mini-ITX, groen/hout) hebben verschillende productfoto’s en gecontroleerde buitenmaten. De fotohoogte volgt de fysieke hoogte, zonder de foto uit te rekken. De knop Vergelijk toont de kasten groter. Zie BRONNEN-behuizingen.txt.
+De kast verschijnt uitsluitend na een keuze en verdwijnt weer na verwijderen.
+
+COMPATIBILITEIT
+De drie echte processoren blijven passen bij hun eigen moederbordplatform: Ryzen 5 7600 met AM5/DDR5; Core i5-12400 met LGA1700 (dit B660-bord gebruikt DDR4); Ryzen 5 5600 met AM4/DDR4. Voor de Ryzen 5 5600 is een aparte videokaart nodig.
+De drie videokaarten zijn algemene oefenmodellen. Hun opgegeven lengtes van 170, 240 en 310 mm zijn kleiner dan de lengtecapaciteit van de drie kasten. Dat is geen volledige geschiktheidscontrole: ook kaartdikte, kaarthoogte, voedingstekkers en de complete configuratie tellen mee. De Terra heeft bovendien een afweging tussen koelerhoogte en GPU-dikte. In de huidige catalogus staat geen Mini-ITX-moederbord; die kast is dus een ongeschikte keuze bij de drie aangeboden borden. Studenten moeten zulke verschillen zelf uit de specificaties halen; de simulator beoordeelt combinaties nog niet automatisch.
+
+LETTERTYPE-AANPASSING
+Grenze Gotisch geeft de interface wat meer gotische lettervormen. Gewone teksten blijven normaal (400); de titels en bedieningsknoppen zijn zwaarder. Het lettertype is lokaal ingebouwd en werkt ook zonder internet.

@@ -55,9 +55,9 @@
       { id: 'paste-8', name: 'Koelpasta · 8 gram', subtitle: 'Spuit · niet geleidend', sprite: 14, specs: [['Verpakking', 'Doseerspuit · 8 gram'], ['Elektrisch', 'Niet geleidend'], ['Gebruik', 'Tussen CPU en koeler'], ['Vooraf aangebracht?', 'Dan geen extra laag toevoegen'], ['Voorbereiding', 'Oude pasta eerst verwijderen']] }
     ] },
     { id: 'behuizing', name: 'Behuizing', parts: [
-      { id: 'case-atx', name: 'ATX mid-tower', subtitle: 'ATX · micro-ATX · ITX', sprite: 15, specs: [['Moederbord', 'ATX / micro-ATX / Mini-ITX'], ['Voedingsformaat', 'ATX'], ['Max. koelerhoogte', '160 mm'], ['Max. videokaart', '330 mm'], ['Schijfruimte', '2 × 3,5 inch; 2 × 2,5 inch']] },
-      { id: 'case-matx', name: 'micro-ATX mini-tower', subtitle: 'micro-ATX · Mini-ITX', sprite: 15, specs: [['Moederbord', 'micro-ATX / Mini-ITX'], ['Voedingsformaat', 'ATX'], ['Max. koelerhoogte', '150 mm'], ['Max. videokaart', '280 mm'], ['Schijfruimte', '1 × 3,5 inch; 2 × 2,5 inch']] },
-      { id: 'case-itx', name: 'Compacte ITX-kast', subtitle: 'Mini-ITX · SFX-voeding', sprite: 15, specs: [['Moederbord', 'Mini-ITX · 170 × 170 mm'], ['Voedingsformaat', 'SFX'], ['Max. koelerhoogte', '55 mm'], ['Max. videokaart', '200 mm'], ['Schijfruimte', '2 × 2,5 inch']] }
+      { id: 'case-atx', name: 'Fractal Pop Air', subtitle: 'ATX tower · zwart', image: 'assets/behuizingen/fractal-pop-air.jpg', kind: 'case', widthMm: 215, heightMm: 454, depthMm: 473.5, photo: {width:2560,height:2560,bounds:[437,240,1686,2083],clip:'polygon(17.2% 23.4%,53.1% 9.4%,81.9% 14.6%,81.9% 72.1%,82.9% 72.1%,82.9% 76.2%,81.9% 76.2%,81.9% 88.4%,80.2% 89.2%,78.8% 86.9%,57.2% 88.6%,55.5% 90.6%,48.3% 89.9%,48.2% 88.1%,24.1% 85.4%,22.5% 83.4%,22% 85.2%,17.6% 85%,17.2% 83%)'}, specs: [['Moederbord', 'ATX / micro-ATX / Mini-ITX'], ['Voedingsformaat', 'ATX · maximaal 170 mm lang'], ['Buitenmaat B×H×D', '215 × 454 × 473,5 mm'], ['Max. koelerhoogte', '170 mm'], ['Max. videokaart', '405 mm · met frontventilator']], source: 'https://www.fractal-design.com/products/cases/pop-series/pop-air/pop-air-black-solid/' },
+      { id: 'case-matx', name: 'ASUS Prime AP201', subtitle: 'micro-ATX · witte mesh', image: 'assets/behuizingen/asus-prime-ap201.png', kind: 'case', widthMm: 205, heightMm: 350, depthMm: 460, photo: {width:1000,height:1000,bounds:[108,52,778,917]}, specs: [['Moederbord', 'micro-ATX / Mini-ITX'], ['Voedingsformaat', 'ATX · 140–180 mm lang'], ['Buitenmaat B×H×D', '205 × 350 × 460 mm'], ['Max. koelerhoogte', '170 mm'], ['Max. videokaart', '338 mm']], source: 'https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/' },
+      { id: 'case-itx', name: 'Fractal Terra Jade', subtitle: 'Mini-ITX · SFX / SFX-L', image: 'assets/behuizingen/fractal-terra-jade.jpg', kind: 'case', widthMm: 153, heightMm: 218, depthMm: 343, photo: {width:2560,height:2560,bounds:[295,445,1973,1667],clip:'polygon(11.6% 30%,12.1% 29.7%,55.4% 17.4%,87.5% 21.8%,88.2% 22%,88.5% 22.8%,88.5% 66.3%,88.2% 66.6%,88.5% 67.1%,88.5% 80.2%,88.2% 80.8%,55.7% 82.4%,48.4% 81.8%,47.5% 81%,45% 76.8%,18.9% 73.7%,16.4% 77.5%,16% 78%,12.4% 77.6%,11.6% 77%)'}, specs: [['Moederbord', 'Alleen Mini-ITX'], ['Voedingsformaat', 'SFX / SFX-L · max. 130 mm'], ['Buitenmaat B×H×D', '153 × 218 × 343 mm'], ['Max. koelerhoogte', '48–77 mm (zie GPU)'], ['Max. videokaart', '322 mm; koeler bepaalt dikte']], source: 'https://www.fractal-design.com/products/cases/terra-series/terra/terra-jade/' }
     ] }
   ];
 
@@ -87,16 +87,22 @@
   function partArt(part) {
     if (!part.image) return sprite(part.sprite);
     const art = document.createElement('span');
-    art.className = 'part-art photo-art';
+    const isCase = part.kind === 'case';
+    art.className = isCase ? 'part-art case-art' : 'part-art photo-art';
     art.dataset.photoId = part.id;
     art.setAttribute('aria-hidden', 'true');
     art.style.setProperty('--board-width', `${part.widthMm}`);
     art.style.setProperty('--board-height', `${part.heightMm}`);
-    const body = document.createElement('span'); body.className = 'board-body';
+    const body = document.createElement('span'); body.className = isCase ? 'case-body' : 'board-body';
     const image = document.createElement('img');
     image.src = photoSources[part.image] || part.image;
     image.alt = ''; image.draggable = false;
-    const [x,y,width,height] = part.photo.pcb;
+    const [x,y,width,height] = isCase ? part.photo.bounds : part.photo.pcb;
+    if (isCase) {
+      art.style.setProperty('--case-height', String(part.heightMm));
+      art.style.setProperty('--case-aspect', String(width / height));
+      if (part.photo.clip) image.style.clipPath = part.photo.clip;
+    }
     image.style.width = `${100 * part.photo.width / width}%`;
     image.style.height = `${100 * part.photo.height / height}%`;
     image.style.left = `${-100 * x / width}%`;
@@ -143,6 +149,7 @@
     state.pinned = pinned;
     state.inspected = part.id;
     $('specs').classList.toggle('pinned', pinned);
+    $('specs').classList.toggle('case-specs', part.kind === 'case');
     $('close-specs').hidden = !pinned;
     const art = partArt(part); art.id = 'spec-art'; $('spec-art').replaceWith(art);
     $('spec-model').textContent = part.name;
@@ -166,8 +173,11 @@
     $('category-name').textContent = category.name;
     $('category-name').style.fontSize = category.name.length > 11 ? '26px' : '30px';
     $('category-count').textContent = `${state.category + 1} / ${categories.length}`;
-    $('open-board-view').hidden = category.id !== 'moederbord';
-    $('examples-label').hidden = category.id === 'moederbord';
+    const hasPhotoComparison = category.id === 'moederbord' || category.id === 'behuizing';
+    $('open-board-view').hidden = !hasPhotoComparison;
+    $('open-board-view').textContent = category.id === 'behuizing' ? 'Vergelijk' : 'Op schaal';
+    $('open-board-view').setAttribute('aria-label', category.id === 'behuizing' ? 'Behuizingen groter vergelijken' : 'Moederborden groter op dezelfde schaal bekijken');
+    $('examples-label').hidden = hasPhotoComparison;
     $('examples').replaceChildren();
     category.parts.forEach(part => {
       const card = document.createElement('article');
@@ -303,6 +313,12 @@
   }
   function renderWorkbench() {
     const caseId = state.selected.behuizing;
+    const scene = $('case-scene');
+    if (scene.dataset.caseId !== (caseId || '')) {
+      scene.replaceChildren();
+      scene.dataset.caseId = caseId || '';
+      if (caseId) scene.append(partArt(partIndex.get(caseId).part));
+    }
     app.classList.toggle('has-case', Boolean(caseId));
     $('workbench').setAttribute('aria-label', caseId
       ? `Werkbank met gekozen behuizing: ${partIndex.get(caseId).part.name}`
@@ -331,15 +347,24 @@
     if (!dialog.open) dialog.showModal();
   }
   function openBoardView() {
+    const category = categories[state.category];
+    const isCase = category.id === 'behuizing';
+    $('board-dialog').classList.toggle('case-comparison-modal', isCase);
+    $('board-view-title').textContent = isCase ? 'Drie verschillende behuizingen' : 'Moederborden op dezelfde schaal';
+    $('board-dialog').querySelector('.small-button').setAttribute('aria-label', 'Vergelijking sluiten');
+    $('board-dialog').querySelector('.board-scale-note').textContent = isCase
+      ? 'Buitenmaten: breedte × hoogte × diepte. De hoogteverhouding volgt de werkelijke afmetingen; de foto’s zijn in perspectief.'
+      : 'Breedte × hoogte van de printplaat. Alle drie zijn even sterk verkleind.';
     $('board-comparison').replaceChildren();
-    for (const part of categories[0].parts) {
+    for (const part of category.parts) {
       const figure = document.createElement('figure'); figure.className = 'board-figure';
       const stage = document.createElement('div'); stage.className = 'board-image-stage';
       stage.append(partArt(part));
       const caption = document.createElement('figcaption');
       const name = document.createElement('h3'); name.textContent = part.name;
       const type = document.createElement('p'); type.className = 'board-type'; type.textContent = part.subtitle;
-      const size = document.createElement('p'); size.className = 'board-mm'; size.textContent = `${part.widthMm} × ${part.heightMm} mm`;
+      const size = document.createElement('p'); size.className = 'board-mm';
+      size.textContent = isCase ? `${part.widthMm} × ${part.heightMm} × ${String(part.depthMm).replace('.', ',')} mm` : `${part.widthMm} × ${part.heightMm} mm`;
       caption.append(name,type,size);figure.append(stage,caption);$('board-comparison').append(figure);
     }
     openDialog($('board-dialog'));

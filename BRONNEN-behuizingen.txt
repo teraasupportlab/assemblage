@@ -1,0 +1,48 @@
+ECHTE BEHUIZINGEN — productfoto’s en fabrikantspecificaties
+
+Fractal Design Pop Air Black Solid
+ATX / micro-ATX / Mini-ITX, ATX-voeding (max. 170 mm).
+Buitenmaat B × H × D: 215 × 454 × 473,5 mm.
+CPU-koeler maximaal 170 mm; GPU maximaal 405 mm met frontventilator.
+Specificaties:
+https://www.fractal-design.com/products/cases/pop-series/pop-air/pop-air-black-solid/
+Originele productfoto van Fractal Design:
+https://assets.fractal-design.com/images/uxzbxy2o/production/a9ca4a10b521ae3fdc82ad7c35f5ca4552162de0-2560x2560.jpg
+
+ASUS Prime AP201 Mesh White
+micro-ATX / Mini-ITX, standaard ATX-voeding (140–180 mm).
+Buitenmaat B × H × D: 205 × 350 × 460 mm.
+CPU-koeler maximaal 170 mm; GPU maximaal 338 mm.
+Specificaties:
+https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/
+ATX-voeding en modelinformatie:
+https://www.asus.com/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/
+Originele productfoto van ASUS:
+https://dlcdnwebimgs.asus.com/files/media/fcec6d39-7c2c-407e-8fd1-e32a6fbb36f1/v1/img/ASUS-Prime-AP201-Case.png
+
+Fractal Design Terra Jade
+Alleen Mini-ITX, SFX / SFX-L-voeding (max. 130 mm).
+Buitenmaat B × H × D: 153 × 218 × 343 mm.
+GPU maximaal 322 mm lang. De verstelbare centrale wand verdeelt de ruimte tussen GPU en CPU-koeler: 48–77 mm koelerhoogte, afhankelijk van GPU-dikte en -hoogte. Raadpleeg de handleiding voor de exacte combinatie.
+Specificaties:
+https://www.fractal-design.com/products/cases/terra-series/terra/terra-jade/
+Productblad met koeler/GPU-afweging (pagina 6):
+https://assets.fractal-design.com/files/uxzbxy2o/production/391efea65d814bee3d8774ce5cab5d10d8719c7c.pdf
+Originele productfoto van Fractal Design:
+https://assets.fractal-design.com/images/uxzbxy2o/production/48074fa650d21b0a0d9e3451c16f58592a7acffd-2560x2560.jpg
+
+WEERGAVE
+De originele productfoto’s zijn lokaal opgenomen. CSS knipt bij de Fractal-foto’s de effen achtergrond langs het silhouet weg. De producten zijn niet opnieuw getekend of met AI gegenereerd. De fotohoogte volgt de fysieke kasthoogte; de foto's blijven in hun oorspronkelijke perspectief en worden niet uitgerekt. De opgegeven millimeters zijn de echte buitenmaten, geen gemeten schermgrootte. Dezelfde gekozen productfoto verschijnt in de catalogus, specificaties, koker, bouwlijst en op de werkbank.
+
+CONTROLE PROCESSOREN EN VIDEOKAARTEN
+Ryzen 5 7600: AM5 / DDR5, geïntegreerde Radeon Graphics.
+https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html
+Core i5-12400: FCLGA1700, DDR4 of DDR5 afhankelijk van moederbord; UHD Graphics 730. De aangeboden ASUS B660M-K D4 gebruikt DDR4.
+https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html
+Ryzen 5 5600: AM4 / DDR4, aparte videokaart nodig.
+https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html
+Het aangeboden MSI B550M-bord ondersteunt Ryzen 5000; controleer bij echte hardware ook de CPU-supportlijst en benodigde BIOS-versie.
+https://www.msi.com/Motherboard/B550M-PRO-VDH-WIFI/Specification
+Videokaarten: de drie kaartkeuzes zijn generieke oefenmodellen, zonder verifieerbaar fabrikantmodel. Alleen de opgegeven lengte, slotruimte, voedingstekkers en vermogensgegevens kunnen in de oefening worden vergeleken. Volledige praktijkgeschiktheid is hiermee niet vastgesteld.
+
+Foto’s: Fractal Design en ASUS. Merknamen en productnamen behoren bij hun respectieve eigenaren.
