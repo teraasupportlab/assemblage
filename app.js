@@ -386,6 +386,12 @@
   $('tube-previous').addEventListener('click', () => { state.page--; hideSpecs(true); renderTube(); });
   $('tube-next').addEventListener('click', () => { state.page++; hideSpecs(true); renderTube(); });
   $('open-help').addEventListener('click', () => openDialog($('help-dialog')));
+  $('start-workbench').addEventListener('click', () => $('intro-dialog').close());
+  $('intro-dialog').addEventListener('close', () => $('toggle-examples').focus({ preventScroll: true }));
+  $('open-intro').addEventListener('click', () => {
+    $('help-dialog').close();
+    openDialog($('intro-dialog'));
+  });
   $('open-list').addEventListener('click', () => { renderList(); openDialog($('list-dialog')); });
   $('open-board-view').addEventListener('click', openBoardView);
   $('clear-selection').addEventListener('click', () => openDialog($('clear-dialog')));
@@ -412,4 +418,5 @@
   $('category-name').addEventListener('touchend', event => { const delta = event.changedTouches[0].clientX - touchStartX; if (Math.abs(delta) > 30) setCategory(delta < 0 ? 1 : -1); }, { passive: true });
   window.addEventListener('resize', resize);
   restore(); resize(); renderExamples(); renderTube();
+  openDialog($('intro-dialog'));
 })();

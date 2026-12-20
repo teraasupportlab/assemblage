@@ -7,6 +7,8 @@ Open index.html in Chrome, Edge of Firefox. De bestanden werken lokaal en op Git
 Bewaar index.html, style.css, app.js en de map assets bij elkaar.
 
 BEDIENING
+- Bij het openen verwelkomt hAArald je op het introscherm. Klik op Start de werkbank.
+- Via Hulp > Intro met hAArald kun je hem opnieuw bekijken.
 - Driehoek links/rechts: wissel van onderdeel.
 - Pijl onder de onderdeelnaam: schuif de voorbeelden open of dicht.
 - Na het kiezen schuiven de voorbeelden automatisch omhoog dicht.
@@ -22,7 +24,7 @@ BEDIENING
 
 OPZET
 De werkbank past als geheel in een venster van 1000 x 500 pixels en schaalt mee met het beschikbare venster. De pagina heeft geen schuifbalken.
-Het gotische lettertype wordt overal in de interface gebruikt.
+Grenze wordt overal in de interface gebruikt: middeleeuwse details met duidelijke lettervormen, gewone teksten in normaal gewicht en sterkere koppen.
 Dit is de onderdelenkiezer. De onderdelen worden nog niet fysiek in de pc gemonteerd. Er is geen automatische compatibiliteitsbeoordeling.
 De catalogus bevat 9 categorieën met elk 3 keuzes. De drie moederborden en de drie processoren gebruiken echte productnamen en gecontroleerde fabrikantspecificaties. De moederborden hebben ieder een eigen echte productfoto. De overige onderdelen zijn oefenmodellen met illustratieve afbeeldingen.
 De overige keuzes worden in deze browser op dit apparaat bewaard, zolang browseropslag beschikbaar is. De behuizing kies je bij iedere start opnieuw, zodat de werkbank altijd zonder kast begint.
@@ -37,8 +39,9 @@ assets/onderdelen.webp: productafbeeldingen (sprite-atlas)
 assets/roest.webp: fotografische roesttextuur
 assets/metaal.svg: alternatieve procedurele metaaltextuur
 assets/plaat.svg: doorzichtige metaalstructuur voor de specificaties
-assets/UnifrakturCook-Bold.ttf: ingebouwd gotisch lettertype
-assets/OFL-UnifrakturCook.txt: licentie van het lettertype
+assets/Grenze-Variable.ttf: ingebouwd leesbaar middeleeuws lettertype
+assets/OFL-Grenze.txt: licentie van het lettertype
+assets/haarald.png: de oorspronkelijke hAArald met contrastrijke roestverwering
 
 BRONNEN PROCESSOREN (gecontroleerd 2 december 2026)
 AMD Ryzen 5 7600:
@@ -49,7 +52,10 @@ AMD Ryzen 5 5600:
 https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600.html
 
 LETTERTYPE
-UnifrakturCook, ingebouwd onder de SIL Open Font License. De lettertypelicentie staat bij de assets.
+Grenze van The Grenze Project Authors, ingebouwd onder de SIL Open Font License.
+Bron: https://github.com/google/fonts/tree/main/ofl/grenze
+Ontwerp: https://github.com/Omnibus-Type/Grenze
+ De lettertypelicentie staat bij de assets.
 
 MOEDERBORDEN OP SCHAAL
 De knop Op schaal bij Moederbord opent drie echte productfoto’s naast elkaar. Hun onderlinge formaat volgt de afmetingen van de fabrikant. De grotere ATX-printplaat en de twee verschillend gevormde micro-ATX-printplaten worden niet tot hetzelfde vierkant uitgerekt.

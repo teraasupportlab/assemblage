@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>PC Assemblage — Ter AA ICT</title>
   <meta name="description" content="Een interactieve onderdelenkiezer voor PC-assemblage, in een werkplaats van roestig metaal.">
-  <link rel="stylesheet" href="style.css?v=moederborden-4">
+  <link rel="stylesheet" href="style.css?v=haarald-grenze-5">
 </head>
 <body>
   <div id="viewport">
@@ -61,6 +61,22 @@
         <div class="footer-buttons"><button id="open-list" class="metal-button">Bouwlijst <span id="list-count">0</span></button><button id="open-help" class="metal-button"><span class="help-icon">?</span> Hulp</button></div>
       </footer>
 
+      <dialog id="intro-dialog" class="modal intro-modal metal bolts" aria-labelledby="intro-title" aria-describedby="intro-description">
+        <div class="intro-portrait"><img src="assets/haarald.png" alt="hAArald, de roestige robot met blauwe ogen, afgebrokkelde metaalranden en een schroevendraaier" width="1142" height="1377"></div>
+        <div class="intro-copy">
+          <span class="eyebrow">WELKOM IN DE WERKPLAATS</span>
+          <h2 id="intro-title">Ik ben hAArald.</h2>
+          <p id="intro-description">Klaar om jouw pc samen te stellen? Bekijk de onderdelen en zoek uit welke bij elkaar passen.</p>
+          <ol class="intro-steps">
+            <li><b>Bekijk</b> de voorbeelden in het menu links.</li>
+            <li><b>Vergelijk</b> de specificaties op de ijzeren plaat.</li>
+            <li><b>Kies</b> een onderdeel voor de koker rechts.</li>
+          </ol>
+          <p class="intro-note">De pc-kast verschijnt pas als je een behuizing kiest.</p>
+          <button id="start-workbench" class="metal-button primary" autofocus>Start de werkbank</button>
+        </div>
+      </dialog>
+
       <dialog id="board-dialog" class="modal board-modal metal bolts" aria-labelledby="board-view-title">
         <div class="modal-heading"><div><span class="eyebrow">ECHTE PRODUCTFOTO’S</span><h2 id="board-view-title">Moederborden op dezelfde schaal</h2></div><button class="small-button" data-close-dialog aria-label="Moederbordvergelijking sluiten">×</button></div>
         <div id="board-comparison" class="board-comparison"></div>
@@ -74,7 +90,7 @@
           <div><h3>Een keuze bewaren</h3><p>Klik op een voorbeeld: het gaat naar de koker en de voorbeelden schuiven omhoog dicht. Een ander voorbeeld vervangt je keuze. Met <b>×</b> verwijder je het.</p><h3>Lees en vergelijk</h3><p>Vergelijk socket, geheugentype, formaat en aansluitingen. Controleer zelf of je keuzes samen passen.</p></div>
         </div>
         <div class="help-bottom"><p><b>Toetsen:</b> links/rechts = onderdeel wisselen · omlaag = voorbeelden · Tab en Enter = kiezen · Esc = sluiten.</p><p>Bij moederborden toont <b>Op schaal</b> echte foto’s en afmetingen. Overige onderdelen zijn deels oefenmodellen. Je behuizing kies je bij iedere start opnieuw.</p></div>
-        <div class="dialog-actions"><button class="metal-button primary" data-close-dialog>Terug naar de werkbank</button></div>
+        <div class="dialog-actions"><button id="open-intro" class="metal-button">Intro met hAArald</button><button class="metal-button primary" data-close-dialog>Terug naar de werkbank</button></div>
       </dialog>
 
       <dialog id="list-dialog" class="modal list-modal metal bolts" aria-labelledby="list-title">
@@ -86,6 +102,6 @@
       <dialog id="clear-dialog" class="modal confirm-modal metal bolts" aria-labelledby="clear-title"><h2 id="clear-title">Koker leegmaken?</h2><p>Alle gekozen onderdelen worden uit je bouwlijst gehaald.</p><div class="dialog-actions"><button class="metal-button" data-close-dialog>Annuleren</button><button id="confirm-clear" class="metal-button primary">Leegmaken</button></div></dialog>
     </main>
   </div>
-  <script src="app.js?v=moederborden-4"></script>
+  <script src="app.js?v=haarald-grenze-5"></script>
 </body>
 </html>
