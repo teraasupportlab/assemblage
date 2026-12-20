@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <title>PC Assemblage — Ter AA ICT</title>
   <meta name="description" content="Een interactieve onderdelenkiezer voor PC-assemblage, in een werkplaats van roestig metaal.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=moederborden-4">
 </head>
 <body>
   <div id="viewport">
@@ -27,6 +27,7 @@
           <span id="category-count" class="small-label">1 / 9</span>
           <button id="toggle-examples" class="drop-button metal" aria-expanded="true" aria-controls="examples"><span class="triangle down"></span><span class="sr-only">Voorbeelden in- of uitklappen</span></button>
           <span class="small-label" id="examples-label">Voorbeelden</span>
+          <button id="open-board-view" class="view-scale" type="button" aria-label="Moederborden groter op dezelfde schaal bekijken">Op schaal</button>
         </div>
         <div id="examples-window" class="examples-window"><div id="examples" class="examples"></div></div>
       </section>
@@ -60,13 +61,19 @@
         <div class="footer-buttons"><button id="open-list" class="metal-button">Bouwlijst <span id="list-count">0</span></button><button id="open-help" class="metal-button"><span class="help-icon">?</span> Hulp</button></div>
       </footer>
 
+      <dialog id="board-dialog" class="modal board-modal metal bolts" aria-labelledby="board-view-title">
+        <div class="modal-heading"><div><span class="eyebrow">ECHTE PRODUCTFOTO’S</span><h2 id="board-view-title">Moederborden op dezelfde schaal</h2></div><button class="small-button" data-close-dialog aria-label="Moederbordvergelijking sluiten">×</button></div>
+        <div id="board-comparison" class="board-comparison"></div>
+        <p class="board-scale-note">Breedte × hoogte van de printplaat. Alle drie zijn even sterk verkleind.</p>
+      </dialog>
+
       <dialog id="help-dialog" class="modal metal bolts" aria-labelledby="help-title">
         <div class="modal-heading"><div><span class="eyebrow">AAN DE SLAG</span><h2 id="help-title">Jouw assemblagewerkbank</h2></div><button class="small-button" data-close-dialog aria-label="Hulp sluiten">×</button></div>
         <div class="help-grid">
-          <div><h3>Een onderdeel bekijken</h3><p>Wissel van onderdeel met de driehoeken links en rechts. Klik op de driehoek omlaag om de voorbeelden naar beneden te laten schuiven.</p><h3>Specificaties lezen</h3><p>Wijs een voorbeeld aan voor de specificaties. Met <b>i</b> zet je de plaat vast; handig op een aanraakscherm.</p></div>
+          <div><h3>Een onderdeel bekijken</h3><p>Wissel van onderdeel met de driehoeken links en rechts. Klik op de pijl onder de naam om de voorbeelden open of dicht te laten schuiven.</p><h3>Specificaties lezen</h3><p>Wijs een voorbeeld aan voor de specificaties. Met <b>i</b> zet je de plaat vast; handig op een aanraakscherm.</p></div>
           <div><h3>Een keuze bewaren</h3><p>Klik op een voorbeeld: het gaat naar de koker en de voorbeelden schuiven omhoog dicht. Een ander voorbeeld vervangt je keuze. Met <b>×</b> verwijder je het.</p><h3>Lees en vergelijk</h3><p>Vergelijk socket, geheugentype, formaat en aansluitingen. Controleer zelf of je keuzes samen passen.</p></div>
         </div>
-        <div class="help-bottom"><p><b>Toetsen:</b> links/rechts = onderdeel wisselen · omlaag = voorbeelden · Tab en Enter = kiezen · Esc = sluiten.</p><p>De afbeeldingen zijn illustratief. De catalogus bevat oefenmodellen en drie echte processoren met een link naar de fabrikant. Je keuzes blijven op dit apparaat bewaard.</p></div>
+        <div class="help-bottom"><p><b>Toetsen:</b> links/rechts = onderdeel wisselen · omlaag = voorbeelden · Tab en Enter = kiezen · Esc = sluiten.</p><p>Bij moederborden toont <b>Op schaal</b> echte foto’s en afmetingen. Overige onderdelen zijn deels oefenmodellen. Je behuizing kies je bij iedere start opnieuw.</p></div>
         <div class="dialog-actions"><button class="metal-button primary" data-close-dialog>Terug naar de werkbank</button></div>
       </dialog>
 
@@ -79,6 +86,6 @@
       <dialog id="clear-dialog" class="modal confirm-modal metal bolts" aria-labelledby="clear-title"><h2 id="clear-title">Koker leegmaken?</h2><p>Alle gekozen onderdelen worden uit je bouwlijst gehaald.</p><div class="dialog-actions"><button class="metal-button" data-close-dialog>Annuleren</button><button id="confirm-clear" class="metal-button primary">Leegmaken</button></div></dialog>
     </main>
   </div>
-  <script src="app.js"></script>
+  <script src="app.js?v=moederborden-4"></script>
 </body>
 </html>

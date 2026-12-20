@@ -9,12 +9,15 @@
     document.documentElement.style.setProperty('--steel', `url("${textureUrl}")`);
     embeddedRust.remove();
   }
+  const embeddedPhotos = document.getElementById('embedded-photos');
+  const photoSources = embeddedPhotos ? JSON.parse(embeddedPhotos.textContent) : {};
+  if (embeddedPhotos) embeddedPhotos.remove();
 
   const categories = [
     { id: 'moederbord', name: 'Moederbord', parts: [
-      { id: 'mb-am5', name: 'AM5 · B650', subtitle: 'ATX · DDR5', sprite: 0, specs: [['Socket', 'AM5'], ['Geheugen', 'DDR5 · 4 DIMM-slots'], ['Formaat', 'ATX · 305 × 244 mm'], ['Opslag', 'M.2 NVMe + SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']] },
-      { id: 'mb-intel', name: 'LGA 1700 · B660', subtitle: 'micro-ATX · DDR4', sprite: 1, specs: [['Socket', 'LGA 1700'], ['Geheugen', 'DDR4 · 2 DIMM-slots'], ['Formaat', 'micro-ATX · 244 × 244 mm'], ['Opslag', 'M.2 NVMe + SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']] },
-      { id: 'mb-am4', name: 'AM4 · B550', subtitle: 'micro-ATX · DDR4', sprite: 2, specs: [['Socket', 'AM4'], ['Geheugen', 'DDR4 · 4 DIMM-slots'], ['Formaat', 'micro-ATX · 244 × 244 mm'], ['Opslag', 'M.2 NVMe + SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']] }
+      { id: 'mb-am5', name: 'ASUS PRIME B650-PLUS', subtitle: 'AM5 · ATX · DDR5', image: 'assets/moederborden/asus-prime-b650-plus.webp', widthMm: 244, heightMm: 305, photo: {width:800,height:800,pcb:[125,49,568,710]}, specs: [['Socket', 'AM5'], ['Geheugen', 'DDR5 · 4 DIMM-slots'], ['Formaat', 'ATX · 305 × 244 mm'], ['Opslag', '2 × M.2 NVMe + 4 × SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']], source:'https://www.asus.com/nl/motherboards-components/motherboards/prime/prime-b650-plus/techspec/' },
+      { id: 'mb-intel', name: 'ASUS PRIME B660M-K D4', subtitle: 'LGA 1700 · mATX · DDR4', image: 'assets/moederborden/asus-prime-b660m-k-d4.webp', widthMm: 211, heightMm: 244, photo: {width:800,height:800,pcb:[105,45,617.459,714]}, specs: [['Socket', 'LGA 1700'], ['Geheugen', 'DDR4 · 2 DIMM-slots'], ['Formaat', 'micro-ATX · 244 × 211 mm'], ['Opslag', '2 × M.2 NVMe + 4 × SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']], source:'https://www.asus.com/nl/motherboards-components/motherboards/prime/prime-b660m-k-d4/techspec/' },
+      { id: 'mb-am4', name: 'MSI B550M PRO-VDH WIFI', subtitle: 'AM4 · mATX · DDR4', image: 'assets/moederborden/msi-b550m-pro-vdh-wifi.webp', widthMm: 244, heightMm: 244, photo: {width:1024,height:800,pcb:[212,96,628,628]}, specs: [['Socket', 'AM4'], ['Geheugen', 'DDR4 · 4 DIMM-slots'], ['Formaat', 'micro-ATX · 244 × 244 mm'], ['Opslag', '2 × M.2 NVMe + 4 × SATA'], ['Voeding', '24-pins ATX + 8-pins CPU']], source:'https://www.msi.com/Motherboard/B550M-PRO-VDH-WIFI/Specification' }
     ] },
     { id: 'processor', name: 'Processor', parts: [
       { id: 'cpu-7600', name: 'AMD Ryzen 5 7600', subtitle: 'AM5 · 6 cores', sprite: 3, specs: [['Socket', 'AM5'], ['Cores / threads', '6 / 12'], ['Geheugentype', 'DDR5'], ['Standaard-TDP', '65 W'], ['Ingebouwde GPU', 'AMD Radeon Graphics']], source: 'https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html' },
@@ -81,6 +84,26 @@
     el.setAttribute('aria-hidden', 'true');
     return el;
   }
+  function partArt(part) {
+    if (!part.image) return sprite(part.sprite);
+    const art = document.createElement('span');
+    art.className = 'part-art photo-art';
+    art.dataset.photoId = part.id;
+    art.setAttribute('aria-hidden', 'true');
+    art.style.setProperty('--board-width', `${part.widthMm}`);
+    art.style.setProperty('--board-height', `${part.heightMm}`);
+    const body = document.createElement('span'); body.className = 'board-body';
+    const image = document.createElement('img');
+    image.src = photoSources[part.image] || part.image;
+    image.alt = ''; image.draggable = false;
+    const [x,y,width,height] = part.photo.pcb;
+    image.style.width = `${100 * part.photo.width / width}%`;
+    image.style.height = `${100 * part.photo.height / height}%`;
+    image.style.left = `${-100 * x / width}%`;
+    image.style.top = `${-100 * y / height}%`;
+    body.append(image); art.append(body);
+    return art;
+  }
   function selectedEntries() {
     return categories.filter(category => state.selected[category.id]).map(category => ({ category, part: partIndex.get(state.selected[category.id]).part }));
   }
@@ -93,6 +116,11 @@
       if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return;
       for (const category of categories) {
         if (typeof saved[category.id] === 'string' && category.parts.some(part => part.id === saved[category.id])) state.selected[category.id] = saved[category.id];
+      }
+      // Iedere start begint met een lege plek voor de opnieuw te kiezen kast.
+      if (state.selected.behuizing) {
+        delete state.selected.behuizing;
+        save();
       }
     } catch (_) { /* Een ongeldige of onbereikbare opslag wordt overgeslagen. */ }
   }
@@ -116,7 +144,7 @@
     state.inspected = part.id;
     $('specs').classList.toggle('pinned', pinned);
     $('close-specs').hidden = !pinned;
-    $('spec-art').style.cssText = spriteStyle(part.sprite);
+    const art = partArt(part); art.id = 'spec-art'; $('spec-art').replaceWith(art);
     $('spec-model').textContent = part.name;
     $('spec-category').textContent = category.name;
     $('spec-rows').replaceChildren();
@@ -138,6 +166,8 @@
     $('category-name').textContent = category.name;
     $('category-name').style.fontSize = category.name.length > 11 ? '26px' : '30px';
     $('category-count').textContent = `${state.category + 1} / ${categories.length}`;
+    $('open-board-view').hidden = category.id !== 'moederbord';
+    $('examples-label').hidden = category.id === 'moederbord';
     $('examples').replaceChildren();
     category.parts.forEach(part => {
       const card = document.createElement('article');
@@ -149,7 +179,7 @@
       const copy = document.createElement('span'); copy.className = 'part-copy';
       const name = document.createElement('span'); name.className = 'part-name'; name.textContent = part.name;
       const subtitle = document.createElement('span'); subtitle.className = 'part-subtitle'; subtitle.textContent = part.subtitle;
-      copy.append(name, subtitle); choose.append(sprite(part.sprite), copy);
+      copy.append(name, subtitle); choose.append(partArt(part), copy);
       choose.addEventListener('click', () => selectPart(part, category, choose));
       const info = document.createElement('button');
       info.className = 'part-info'; info.type = 'button'; info.textContent = 'i'; info.setAttribute('aria-label', `Specificaties van ${part.name} vastzetten`);
@@ -253,7 +283,7 @@
         if (arrivingId === entry.part.id) slot.classList.add('arrived');
         const inspect = document.createElement('button'); inspect.type = 'button'; inspect.className = 'tube-item';
         inspect.setAttribute('aria-label', `${entry.category.name}: ${entry.part.name}. Bekijk specificaties.`);
-        inspect.append(sprite(entry.part.sprite));
+        inspect.append(partArt(entry.part));
         const name = document.createElement('span'); name.className = 'tube-item-name'; name.textContent = entry.part.name; inspect.append(name);
         inspect.addEventListener('click', () => showSpecs(entry.part, entry.category, true));
         const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'tube-remove'; remove.textContent = '×';
@@ -286,7 +316,7 @@
     const to = destination.getBoundingClientRect();
     const stage = app.getBoundingClientRect();
     const scale = stage.width / 1000;
-    const ghost = sprite(part.sprite); ghost.classList.add('flying-part');
+    const ghost = partArt(part); ghost.classList.add('flying-part');
     const x = (from.left - stage.left) / scale; const y = (from.top - stage.top) / scale;
     ghost.style.left = `${x}px`; ghost.style.top = `${y}px`;
     app.append(ghost);
@@ -300,12 +330,26 @@
     hideSpecs(true);
     if (!dialog.open) dialog.showModal();
   }
+  function openBoardView() {
+    $('board-comparison').replaceChildren();
+    for (const part of categories[0].parts) {
+      const figure = document.createElement('figure'); figure.className = 'board-figure';
+      const stage = document.createElement('div'); stage.className = 'board-image-stage';
+      stage.append(partArt(part));
+      const caption = document.createElement('figcaption');
+      const name = document.createElement('h3'); name.textContent = part.name;
+      const type = document.createElement('p'); type.className = 'board-type'; type.textContent = part.subtitle;
+      const size = document.createElement('p'); size.className = 'board-mm'; size.textContent = `${part.widthMm} × ${part.heightMm} mm`;
+      caption.append(name,type,size);figure.append(stage,caption);$('board-comparison').append(figure);
+    }
+    openDialog($('board-dialog'));
+  }
   function renderList() {
     $('build-list').replaceChildren();
     for (const category of categories) {
       const part = state.selected[category.id] ? partIndex.get(state.selected[category.id]).part : null;
       const row = document.createElement('div'); row.className = 'build-row' + (part ? '' : ' empty');
-      if (part) row.append(sprite(part.sprite));
+      if (part) row.append(partArt(part));
       const copy = document.createElement('div'); copy.className = 'build-row-copy';
       const title = document.createElement('strong'); title.textContent = part ? part.name : category.name;
       const subtitle = document.createElement('small'); subtitle.textContent = part ? category.name : 'Nog niet gekozen';
@@ -343,6 +387,7 @@
   $('tube-next').addEventListener('click', () => { state.page++; hideSpecs(true); renderTube(); });
   $('open-help').addEventListener('click', () => openDialog($('help-dialog')));
   $('open-list').addEventListener('click', () => { renderList(); openDialog($('list-dialog')); });
+  $('open-board-view').addEventListener('click', openBoardView);
   $('clear-selection').addEventListener('click', () => openDialog($('clear-dialog')));
   $('confirm-clear').addEventListener('click', () => {
     state.selected = {}; state.page = 0; save(); renderTube(); updateSelectedCards(); renderList(); $('clear-dialog').close(); status('De koker is leeg.');

@@ -8,7 +8,7 @@ Bewaar index.html, style.css, app.js en de map assets bij elkaar.
 
 BEDIENING
 - Driehoek links/rechts: wissel van onderdeel.
-- Driehoek omlaag: laat de voorbeelden soepel naar beneden schuiven.
+- Pijl onder de onderdeelnaam: schuif de voorbeelden open of dicht.
 - Na het kiezen schuiven de voorbeelden automatisch omhoog dicht.
 - De pijl blijft beschikbaar om de voorbeelden opnieuw te openen.
 - De werkbank is leeg totdat een behuizing is gekozen. Verwijder je de behuizing, dan verdwijnt de kast ook van de werkbank.
@@ -24,8 +24,8 @@ OPZET
 De werkbank past als geheel in een venster van 1000 x 500 pixels en schaalt mee met het beschikbare venster. De pagina heeft geen schuifbalken.
 Het gotische lettertype wordt overal in de interface gebruikt.
 Dit is de onderdelenkiezer. De onderdelen worden nog niet fysiek in de pc gemonteerd. Er is geen automatische compatibiliteitsbeoordeling.
-De catalogus bevat 9 categorieën met elk 3 keuzes. Alleen de drie processoren gebruiken echte productnamen en gecontroleerde fabrikantspecificaties. De overige onderdelen zijn oefenmodellen. De gegenereerde productafbeeldingen zijn illustratief; leid fysieke details niet uit de afbeeldingen af.
-De keuzes worden in deze browser op dit apparaat bewaard, zolang browseropslag beschikbaar is.
+De catalogus bevat 9 categorieën met elk 3 keuzes. De drie moederborden en de drie processoren gebruiken echte productnamen en gecontroleerde fabrikantspecificaties. De moederborden hebben ieder een eigen echte productfoto. De overige onderdelen zijn oefenmodellen met illustratieve afbeeldingen.
+De overige keuzes worden in deze browser op dit apparaat bewaard, zolang browseropslag beschikbaar is. De behuizing kies je bij iedere start opnieuw, zodat de werkbank altijd zonder kast begint.
 
 BESTANDEN
 index.html: structuur
@@ -50,3 +50,7 @@ https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-500
 
 LETTERTYPE
 UnifrakturCook, ingebouwd onder de SIL Open Font License. De lettertypelicentie staat bij de assets.
+
+MOEDERBORDEN OP SCHAAL
+De knop Op schaal bij Moederbord opent drie echte productfoto’s naast elkaar. Hun onderlinge formaat volgt de afmetingen van de fabrikant. De grotere ATX-printplaat en de twee verschillend gevormde micro-ATX-printplaten worden niet tot hetzelfde vierkant uitgerekt.
+Zie BRONNEN-moederborden.txt voor foto- en specificatiebronnen.
